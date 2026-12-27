@@ -1,285 +1,3171 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Surprise For You</title>
+  <title>Thiệp Chúc Mừng Sinh Nhật</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@500;700;800&family=Dancing+Script:wght@700&family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    rel="stylesheet"
+  />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      /* Solid turquoise shades (main) */
+      --tq-white: #fcfffe;
+      --tq-50: #f2fbfa;
+      --tq-100: #e9faf8;
+      --tq-200: #d2f5f1;
+      --tq-300: #74d9cf;
+      --tq-400: #4cc9be;
+      --tq-500: #2ec4b6;
+      --tq-600: #1aa59c;
+      --tq-700: #13827b;
+      --tq-800: #0f6661;
+      --tq-900: #0b4f4b;
+      --tq-950: #083b38;
+
+      /* Solid gold shades (complementary) */
+      --gd-50: #fffbe8;
+      --gd-100: #fff4cc;
+      --gd-200: #ffe082;
+      --gd-300: #f9cf63;
+      --gd-400: #f2c14e;
+      --gd-600: #d9a429;
+      --gd-700: #bf8d1a;
+      --gd-800: #a67710;
+      --gd-900: #7a5508;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
     body {
       min-height: 100svh;
+      background-color: var(--tq-50);
+      color: var(--tq-950);
+      font-family: "Lora", Georgia, "Times New Roman", serif;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #fff1eb 0%, #f8d8e0 50%, #e7d4f5 100%);
-      color: #2b213a;
       overflow-x: hidden;
-    }
-    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 20; }
-    .stage { width: 100%; max-width: 400px; text-align: center; position: relative; z-index: 2; }
-    .hint { font-size: 0.95rem; font-weight: 600; letter-spacing: 0.04em; color: #7a4263; margin-bottom: 18px; transition: opacity 0.4s ease; }
-
-    /* 3D Gift Box */
-    .gift-wrap {
-      perspective: 900px;
-      height: 220px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      user-select: none;
-      transition: height 0.6s ease, opacity 0.5s ease, transform 0.6s ease;
-    }
-    .gift {
-      position: relative;
-      width: 140px;
-      height: 140px;
-      transform-style: preserve-3d;
-      transform: rotateX(-20deg) rotateY(-28deg);
-      animation: float 3s ease-in-out infinite;
-      transition: transform 0.7s ease;
-    }
-    @keyframes float {
-      0%, 100% { transform: rotateX(-20deg) rotateY(-28deg) translateY(0); }
-      50% { transform: rotateX(-16deg) rotateY(-22deg) translateY(-10px); }
-    }
-    .face {
-      position: absolute;
-      width: 140px;
-      height: 140px;
-      background: linear-gradient(135deg, #e04f7d, #c63464);
-      border: 1px solid rgba(255,255,255,0.25);
-    }
-    .face::before, .face::after {
-      content: "";
-      position: absolute;
-      background: #ffd166;
-    }
-    .face::before { width: 22px; height: 100%; left: 50%; transform: translateX(-50%); }
-    .face::after { height: 22px; width: 100%; top: 50%; transform: translateY(-50%); }
-    .front  { transform: translateZ(70px); }
-    .back   { transform: rotateY(180deg) translateZ(70px); }
-    .right  { transform: rotateY(90deg) translateZ(70px); }
-    .left   { transform: rotateY(-90deg) translateZ(70px); }
-    .bottom { transform: rotateX(-90deg) translateZ(70px); background: #9c244c; }
-    .lid {
-      position: absolute;
-      width: 152px;
-      height: 152px;
-      top: -6px;
-      left: -6px;
-      background: linear-gradient(135deg, #f06592, #d43d6e);
-      transform: rotateX(90deg) translateZ(74px);
-      transform-style: preserve-3d;
-      transition: transform 0.8s cubic-bezier(.22,1,.36,1), opacity 0.6s ease;
-    }
-    .lid::before, .lid::after { content: ""; position: absolute; background: #ffd166; }
-    .lid::before { width: 24px; height: 100%; left: 50%; transform: translateX(-50%); }
-    .lid::after { height: 24px; width: 100%; top: 50%; transform: translateY(-50%); }
-    .bow {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 36px;
-      height: 36px;
-      background: #ffe08a;
-      border-radius: 50%;
-      transform: translate(-50%, -50%) translateZ(8px);
-      box-shadow: 0 0 0 6px #ffd166;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Opened State */
-    .stage.open .hint { opacity: 0; pointer-events: none; margin: 0; height: 0; overflow: hidden; }
-    .stage.open .gift { animation: none; }
-    .stage.open .lid { transform: rotateX(210deg) translateZ(170px) translateY(-60px); opacity: 0; }
-    .stage.open .gift-wrap { height: 0; opacity: 0; transform: scale(0.7); pointer-events: none; overflow: hidden; }
-
-    /* Letter Card */
-    .card {
-      background: rgba(255, 255, 255, 0.94);
-      border-radius: 22px;
-      padding: 28px 24px;
-      box-shadow: 0 18px 45px rgba(96, 40, 82, 0.16);
-      opacity: 0;
-      transform: translateY(30px) scale(0.96);
-      max-height: 0;
-      overflow: hidden;
-      transition: all 0.7s cubic-bezier(.22,1,.36,1) 0.15s;
+    body.white-mode {
+      background-color: var(--tq-white);
     }
-    .stage.open .card { opacity: 1; transform: translateY(0) scale(1); max-height: 900px; }
-    .card h1 { font-size: 1.55rem; color: #c63464; margin-bottom: 12px; }
-    .card p { font-size: 0.98rem; line-height: 1.6; color: #433654; margin-bottom: 18px; }
 
-    /* Scratch-Off Surprise */
-    .scratch-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #8c5a74; margin-bottom: 8px; }
-    .scratch-box {
-      position: relative;
+    /* Solid-color SVG gingham pattern (zero gradients) */
+    body.gingham-mode {
+      background-color: var(--tq-100);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' fill='%23e9faf8'/%3E%3Crect x='28' y='0' width='28' height='28' fill='%2374d9cf'/%3E%3Crect x='0' y='28' width='28' height='28' fill='%2374d9cf'/%3E%3Crect x='28' y='28' width='28' height='28' fill='%231aa59c'/%3E%3C/svg%3E");
+      background-size: 56px 56px;
+      padding: 20px;
+    }
+
+    .screen {
+      display: none;
       width: 100%;
-      height: 104px;
-      border-radius: 14px;
-      overflow: hidden;
-      background: linear-gradient(135deg, #fff5d6, #ffe3e9);
-      border: 2px dashed #e04f7d;
+    }
+
+    .screen.active {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px;
     }
-    .prize-text { font-weight: 700; font-size: 1.05rem; color: #9c244c; }
-    #scratchCanvas {
-      position: absolute;
-      inset: 0;
+
+    /* ================= REUSABLE GIF & PHOTO PLACEHOLDERS ================= */
+    .media-slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--tq-100);
+      border: 2.5px dashed var(--tq-600);
+      border-radius: 14px;
+      text-align: center;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .media-slot.gold-slot {
+      background-color: var(--gd-100);
+      border-color: var(--gd-800);
+    }
+
+    .media-slot .slot-img {
+      display: none;
       width: 100%;
       height: 100%;
-      cursor: crosshair;
-      touch-action: none;
+      object-fit: contain;
     }
-    .sig { margin-top: 18px; font-weight: 600; font-size: 0.95rem; color: #6e4560; }
-    .replay {
-      margin-top: 16px;
-      background: none;
-      border: 1px solid #d4a6ba;
-      color: #7a4263;
-      padding: 8px 16px;
+
+    .media-slot.cover-fit .slot-img {
+      object-fit: cover;
+    }
+
+    .media-slot .slot-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px;
+      color: var(--tq-800);
+    }
+
+    .media-slot.gold-slot .slot-fallback {
+      color: var(--gd-900);
+    }
+
+    .slot-badge {
+      display: inline-block;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      background-color: var(--tq-800);
+      color: var(--gd-100);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .media-slot.gold-slot .slot-badge {
+      background-color: var(--gd-800);
+      color: var(--tq-white);
+    }
+
+    .slot-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .slot-hint {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.56rem;
+      color: var(--tq-950);
+      background-color: var(--tq-white);
+      border: 1px solid var(--tq-300);
+      border-radius: 5px;
+      padding: 1px 5px;
+      word-break: break-all;
+    }
+
+    .media-slot.gold-slot .slot-hint {
+      border-color: var(--gd-400);
+    }
+
+    .media-slot.has-media {
+      background-color: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    .media-slot.has-media .slot-fallback {
+      display: none;
+    }
+
+    .media-slot.has-media .slot-img {
+      display: block;
+    }
+
+    /* ================= SHARED BUTTONS ================= */
+    .btn-row {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-retro {
+      min-width: 136px;
+      padding: 10px 24px;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 2px;
+      color: var(--tq-white);
+      background-color: var(--tq-800);
+      border: 3px solid var(--tq-950);
+      box-shadow: inset 0 -5px 0 var(--tq-950), 0 4px 0 var(--gd-600);
+      clip-path: polygon(
+        8px 0%, calc(100% - 8px) 0%,
+        100% 8px, 100% calc(100% - 8px),
+        calc(100% - 8px) 100%, 8px 100%,
+        0% calc(100% - 8px), 0% 8px
+      );
       cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-retro:hover {
+      background-color: var(--gd-600);
+      color: var(--tq-950);
+      box-shadow: inset 0 -5px 0 var(--gd-800), 0 4px 0 var(--tq-800);
+    }
+
+    .btn-retro:active {
+      transform: translateY(3px);
+    }
+
+    .btn-retro.btn-wide {
+      min-width: 168px;
+      text-transform: uppercase;
+    }
+
+    .btn-pill {
+      padding: 10px 26px;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.94rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 2px;
+      color: var(--tq-950);
+      background-color: var(--tq-white);
+      border: 2.5px solid var(--tq-950);
+      border-radius: 999px;
+      box-shadow: inset 0 -6px 0 var(--gd-400), 0 4px 0 var(--tq-950);
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .btn-pill:hover {
+      background-color: var(--gd-100);
+    }
+
+    .btn-pill:active {
+      transform: translateY(3px);
+      box-shadow: inset 0 -3px 0 var(--gd-400), 0 1px 0 var(--tq-950);
+    }
+
+    .btn-pill.pill-tq {
+      box-shadow: inset 0 -6px 0 var(--tq-300), 0 4px 0 var(--tq-950);
+    }
+
+    .btn-pill.pill-tq:hover {
+      background-color: var(--tq-100);
+    }
+
+    button:focus-visible,
+    [role="button"]:focus-visible,
+    input[type="range"]:focus-visible {
+      outline: 3px solid var(--gd-400);
+      outline-offset: 4px;
+    }
+
+    /* ================= SLIDE 1: XIN CHÀO / CHÀO MỪNG ================= */
+    #screen-welcome {
+      min-height: 100svh;
+      padding: 28px 20px;
+      flex-direction: column;
+      gap: 28px;
+      cursor: pointer;
+      user-select: none;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+    }
+
+    .welcome-board {
+      width: 100%;
+      max-width: 740px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: fadePop 0.45s ease both;
+    }
+
+    .welcome-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 24px;
+      padding-left: 4%;
+    }
+
+    .welcome-word-hello {
+      width: 100%;
+      max-width: 410px;
+      height: auto;
+      display: block;
+    }
+
+    .welcome-bottom-row {
+      display: flex;
+      justify-content: flex-end;
+      padding-right: 3%;
+    }
+
+    .welcome-word-welcome {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      display: block;
+    }
+
+    .welcome-slot {
+      flex: 0 0 128px;
+      width: 128px;
+      height: 128px;
+      border-radius: 20px;
+      animation: gentleWiggle 3s ease-in-out infinite;
+    }
+
+    .welcome-prompt {
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tq-800);
+      background-color: var(--gd-100);
+      border: 2.5px solid var(--tq-800);
+      box-shadow: 0 4px 0 var(--gd-600);
+      padding: 10px 22px;
+      border-radius: 999px;
+      animation: pulseLift 2.2s ease-in-out infinite;
+    }
+
+    /* ================= SHARED GINGHAM CARD ================= */
+    .card {
+      width: 100%;
+      max-width: 780px;
+      min-height: 440px;
+      background-color: var(--tq-white);
+      border: 4px solid var(--tq-800);
+      border-radius: 26px;
+      padding: 28px 24px 34px;
+      box-shadow: 0 12px 0 var(--tq-950);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      animation: cardEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .arc-title {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      overflow: visible;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .arc-title text {
+      font-family: "Lora", Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 700;
+      fill: var(--tq-800);
+      letter-spacing: 0.01em;
+    }
+
+    .gif-slot {
+      width: 184px;
+      height: 164px;
+      margin: 4px auto 14px;
+      border-radius: 18px;
+    }
+
+    .sub-question {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--tq-950);
+      margin-bottom: 18px;
+      min-height: 1.8em;
+    }
+
+    /* ================= SLIDE 4: HAPPY BIRTHDAY CARD ================= */
+    .birthday-card {
+      padding: 34px 36px;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      gap: 24px;
+    }
+
+    .bday-left {
+      flex: 1 1 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      position: relative;
+      z-index: 2;
+    }
+
+    .happy-line {
+      font-family: "Lora", Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.6vw, 2.85rem);
+      color: var(--tq-800);
+      line-height: 1.2;
+    }
+
+    .script-line {
+      font-family: "Dancing Script", cursive;
+      font-size: clamp(2.7rem, 6vw, 3.85rem);
+      font-weight: 700;
+      color: var(--tq-950);
+      line-height: 1.28;
+      margin-left: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cutie-line {
+      font-family: "Lora", Georgia, "Times New Roman", serif;
+      font-size: clamp(1.75rem, 3.8vw, 2.35rem);
+      font-weight: 700;
+      color: var(--tq-800);
+      line-height: 1.25;
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .doodle-star-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: -2px 0 -4px 2px;
+    }
+
+    .bday-actions {
+      margin-top: 22px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .bday-right {
+      flex: 0 0 290px;
+      height: 330px;
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .stamp-wrap {
+      position: absolute;
+      width: 150px;
+      height: 176px;
+    }
+
+    .stamp-one { top: 0; left: 6px; transform: rotate(-2deg); }
+    .stamp-two { bottom: 0; right: 4px; transform: rotate(2deg); }
+
+    .stamp-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .stamp-slot {
+      position: absolute;
+      top: 10.2%;
+      left: 12%;
+      width: 76%;
+      height: 79.6%;
+      border-radius: 0;
+      border-width: 2px;
+    }
+
+    .hand-note {
+      position: absolute;
+      top: 64px;
+      right: 6px;
+      font-family: "Dancing Script", cursive;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--gd-800);
+      transform: rotate(-4deg);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .charm-badge {
+      position: absolute;
+      top: 148px;
+      left: 132px;
+      width: 34px;
+      height: 34px;
+      z-index: 4;
+      animation: gentleWiggle 3.2s ease-in-out infinite;
+    }
+
+    .birthday-card.play .reveal-1 { animation: fadePop 0.4s ease 0.05s both; }
+    .birthday-card.play .reveal-2 { animation: fadePop 0.4s ease 0.22s both; }
+    .birthday-card.play .reveal-3 { animation: fadePop 0.45s ease 0.4s both; }
+    .birthday-card.play .reveal-4 { animation: fadePop 0.45s ease 0.58s both; }
+    .birthday-card.play .reveal-5 { animation: fadePop 0.45s ease 0.76s both; }
+
+    /* ================= 4 GIFT BOXES HUB (2x2 GRID, NO LABELS) ================= */
+    #screen-boxes {
+      min-height: 100svh;
+      flex-direction: column;
+      padding: 36px 20px 40px;
+      gap: 24px;
+    }
+
+    .hub-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hub-title {
+      font-size: clamp(1.9rem, 4.4vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--tq-900);
+    }
+
+    .hub-count {
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--tq-950);
+      background-color: var(--gd-100);
+      border: 2px solid var(--gd-700);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .gift-grid {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .gift-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 44px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .gift-box-btn {
+      width: 184px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.18s ease;
+    }
+
+    .gift-box-btn:hover {
+      transform: translateY(-6px);
+    }
+
+    .gift-box-btn:hover .gift-lid {
+      transform: translateY(-7px) rotate(-3deg);
+    }
+
+    .gift-box-btn.opening .gift-lid {
+      transform: translateY(-34px) rotate(-14deg);
+      opacity: 0.2;
+    }
+
+    .gift-box-btn.opening {
+      transform: scale(1.06);
+    }
+
+    .gift-box-svg {
+      width: 168px;
+      height: 168px;
+      display: block;
+    }
+
+    .gift-lid {
+      transform-origin: 84px 66px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+
+    .opened-pill {
+      position: absolute;
+      top: 10px;
+      right: 6px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--gd-400);
+      border: 2.5px solid var(--tq-950);
+      color: var(--tq-950);
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+
+    .gift-box-btn.opened .opened-pill {
+      display: flex;
+    }
+
+    /* ================= GIFT 1: NHỮNG KỶ NIỆM ĐẸP NHẤT (CLOTHESLINE) ================= */
+    #screen-gift1 {
+      min-height: 100svh;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 16px 34px;
+      gap: 20px;
+    }
+
+    .memories-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+      position: relative;
+      padding: 0 12px;
+    }
+
+    .memories-top-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .memories-script {
+      font-family: "Dancing Script", cursive;
+      font-size: clamp(1.85rem, 4.2vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--tq-800);
+      transform: rotate(-5deg);
+      display: inline-block;
+    }
+
+    .cutout-word {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cutout-tile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      height: 54px;
+      padding: 4px 8px 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      border: 2px solid var(--tq-950);
+      box-shadow: 0 3px 0 var(--tq-950);
+    }
+
+    .cutout-tile.t1 { background: var(--tq-800); color: var(--gd-100); font-family: "Lora", Georgia, serif; font-style: italic; transform: rotate(-6deg); }
+    .cutout-tile.t2 { background: var(--gd-400); color: var(--tq-950); font-family: "Courier New", monospace; transform: rotate(5deg); margin-right: 12px; }
+    .cutout-tile.t3 { background: var(--tq-200); color: var(--tq-950); font-family: "Anton", Impact, sans-serif; font-weight: 400; transform: rotate(-4deg); }
+    .cutout-tile.t4 { background: var(--tq-950); color: var(--gd-200); font-family: "Lora", Georgia, serif; transform: rotate(6deg); }
+    .cutout-tile.t5 { background: var(--gd-200); color: var(--tq-900); font-family: "Be Vietnam Pro", sans-serif; transform: rotate(-5deg); }
+    .cutout-tile.t6 { background: var(--tq-600); color: var(--tq-white); font-family: "Courier New", monospace; transform: rotate(4deg); }
+
+    .tape-label {
+      display: inline-block;
+      background-color: var(--gd-100);
+      border: 2px solid var(--gd-600);
+      color: var(--gd-900);
+      font-family: "Be Vietnam Pro", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 4px 12px;
+      transform: rotate(-6deg);
+    }
+
+    .memories-subrow {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 2px;
+    }
+
+    .clothesline-viewport {
+      width: 100%;
+      max-width: 1080px;
+      overflow-x: auto;
+      padding: 12px 0 22px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .clothesline-stage {
+      position: relative;
+      width: 1040px;
+      height: 310px;
+      margin: 0 auto;
+    }
+
+    .clothesline-rope {
+      position: absolute;
+      inset: 0;
+      width: 1040px;
+      height: 310px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .fairy-bulb {
+      position: absolute;
+      width: 24px;
+      height: 30px;
+      transform: translate(-50%, -2px);
+      z-index: 2;
+      pointer-events: none;
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+
+    .hanging-photo {
+      position: absolute;
+      width: 118px;
+      height: 152px;
+      transform-origin: 50% 10px;
+      z-index: 3;
+      animation: gentleSway 4.2s ease-in-out infinite;
+    }
+
+    .hanging-pin {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 36px;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .hanging-stamp {
+      position: absolute;
+      top: 20px;
+      left: 0;
+      width: 118px;
+      height: 138px;
+    }
+
+    .hanging-stamp svg.stamp-bg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hanging-stamp .memory-slot {
+      position: absolute;
+      top: 13px;
+      left: 13px;
+      width: 92px;
+      height: 112px;
+      border-radius: 0;
+      border-width: 2px;
+    }
+
+    .hanging-stamp .memory-slot .slot-title {
+      font-size: 0.62rem;
+    }
+
+    .hanging-stamp .memory-slot .slot-hint {
+      font-size: 0.5rem;
+    }
+
+    .mini-charm {
+      position: absolute;
+      pointer-events: none;
+      z-index: 7;
+    }
+
+    .swipe-hint {
+      display: none;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--tq-700);
+    }
+
+    /* ================= GIFT 2: BỨC THƯ ================= */
+    .letter-card {
+      max-width: 680px;
+      padding: 36px 34px 32px;
+      text-align: left;
+      align-items: stretch;
+      background-color: var(--gd-50);
+      border: 4px solid var(--tq-800);
+      box-shadow: 0 12px 0 var(--tq-950);
+    }
+
+    .letter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 3px dashed var(--gd-600);
+    }
+
+    .letter-heading-wrap {
+      flex: 1;
+    }
+
+    .letter-kicker {
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gd-900);
+      background-color: var(--gd-200);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .letter-title {
+      font-family: "Dancing Script", cursive;
+      font-size: clamp(2.15rem, 5vw, 2.95rem);
+      color: var(--tq-800);
+      line-height: 1.28;
+    }
+
+    .letter-gif-slot {
+      flex: 0 0 104px;
+      width: 104px;
+      height: 104px;
+    }
+
+    .letter-salutation {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--tq-950);
+      margin-bottom: 10px;
+    }
+
+    .letter-intro {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--tq-900);
+      margin-bottom: 16px;
+    }
+
+    .fall-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .fall-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      background-color: var(--tq-white);
+      border: 2px solid var(--tq-200);
+      border-left: 5px solid var(--tq-600);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--tq-950);
+    }
+
+    .fall-num {
+      flex: 0 0 26px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: var(--gd-400);
+      border: 2px solid var(--tq-950);
+      color: var(--tq-950);
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .letter-signoff-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 6px;
+      margin-bottom: 22px;
+    }
+
+    .letter-closing {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--tq-900);
+    }
+
+    .letter-sig {
+      display: block;
+      margin-top: 6px;
+      font-family: "Dancing Script", cursive;
+      font-size: 2rem;
+      line-height: 1.25;
+      color: var(--tq-800);
+    }
+
+    .wax-seal {
+      flex: 0 0 58px;
+      width: 58px;
+      height: 58px;
+    }
+
+    /* ================= GIFT 3: KHUNG HÌNH KỶ NIỆM ================= */
+    #screen-gift3 {
+      min-height: 100svh;
+      flex-direction: column;
+      padding: 26px 18px 34px;
+      gap: 18px;
+    }
+
+    .framed-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .framed-title {
+      font-family: "Lora", Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 4.2vw, 2.35rem);
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--tq-950);
+    }
+
+    .framed-title em {
+      font-style: italic;
+      color: var(--tq-800);
+    }
+
+    .gallery-wall {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      min-height: 500px;
+      margin: 0 auto;
+    }
+
+    .frame-item {
+      position: absolute;
+    }
+
+    .frame-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .frame-photo-slot {
+      position: absolute;
+      border-width: 2px;
+      border-radius: 4px;
+    }
+
+    .frame-photo-slot.circle-slot,
+    .frame-photo-slot.oval-slot {
+      border-radius: 50%;
+    }
+
+    .f1 { left: 170px; top: 44px;  width: 124px; height: 152px; }
+    .f2 { left: 344px; top: 0px;   width: 128px; height: 174px; }
+    .f3 { left: 504px; top: 14px;  width: 132px; height: 162px; }
+    .f4 { left: 668px; top: 68px;  width: 124px; height: 164px; }
+    .f5 { left: 156px; top: 242px; width: 134px; height: 186px; }
+    .f6 { left: 318px; top: 212px; width: 120px; height: 216px; }
+    .f7 { left: 468px; top: 234px; width: 122px; height: 144px; }
+    .f8 { left: 616px; top: 268px; width: 204px; height: 172px; }
+
+    .wall-sticker {
+      position: absolute;
+      border-radius: 16px;
+    }
+
+    .ws1 { left: 22px;  top: 158px; width: 112px; height: 112px; }
+    .ws2 { left: 256px; top: 152px; width: 92px;  height: 92px; }
+    .ws3 { left: 822px; top: 186px; width: 112px; height: 112px; }
+    .ws4 { left: 492px; top: 382px; width: 102px; height: 102px; }
+
+    .wall-doodle {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .miss-note {
+      position: absolute;
+      left: 16px;
+      bottom: 42px;
+      font-family: "Dancing Script", cursive;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--tq-800);
+      transform: rotate(-4deg);
+    }
+
+    /* ================= GIFT 4: BÁNH SINH NHẬT & NHẠC ================= */
+    .cake-songs-card {
+      max-width: 860px;
+      padding: 30px 26px 28px;
+      overflow: hidden;
+    }
+
+    .confetti-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 10;
+      border-radius: 22px;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -16px;
+      width: 10px;
+      height: 14px;
+      border-radius: 2px;
+      border: 1px solid var(--tq-950);
+      animation: confettiFall var(--dur, 2.2s) ease-in var(--delay, 0s) forwards;
+    }
+
+    .gift4-header {
+      position: relative;
+      z-index: 2;
+      margin-bottom: 18px;
+    }
+
+    .gift4-kicker {
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gd-900);
+      background-color: var(--gd-200);
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3.8vw, 2.15rem);
+      line-height: 1.25;
+      color: var(--tq-800);
+      margin-bottom: 4px;
+    }
+
+    .section-sub {
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--tq-900);
+    }
+
+    .cake-songs-grid {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 20px;
+      align-items: stretch;
+      margin-bottom: 24px;
+    }
+
+    .panel-box {
+      border-radius: 20px;
+      border: 3px solid var(--tq-800);
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background-color: var(--tq-50);
+      box-shadow: 0 5px 0 var(--tq-300);
+    }
+
+    .panel-box.songs-panel {
+      background-color: var(--gd-50);
+      border-color: var(--gd-800);
+      box-shadow: 0 5px 0 var(--gd-300);
+      align-items: stretch;
+      text-align: left;
+    }
+
+    .panel-heading-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .panel-title {
+      font-family: "Lora", Georgia, "Times New Roman", serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--tq-900);
+    }
+
+    .panel-pill {
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--gd-100);
+      border: 2px solid var(--gd-700);
+      color: var(--gd-900);
+      white-space: nowrap;
+    }
+
+    .panel-pill.all-out {
+      background-color: var(--tq-800);
+      border-color: var(--tq-950);
+      color: var(--gd-200);
+    }
+
+    .cake-svg {
+      width: 100%;
+      max-width: 264px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .candle {
+      cursor: pointer;
+    }
+
+    .candle-flame {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: flickerFlame 0.85s ease-in-out infinite alternate;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .candle-smoke {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .candle.out .candle-flame {
+      opacity: 0;
+      transform: scale(0.2);
+      animation: none;
+    }
+
+    .candle.out .candle-smoke {
+      animation: smokeRise 1.6s ease-out forwards;
+    }
+
+    .wish-banner {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 2px dashed var(--tq-600);
+      background-color: var(--tq-white);
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--tq-800);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .wish-banner.revealed {
+      background-color: var(--gd-100);
+      border-style: solid;
+      border-color: var(--gd-700);
+      color: var(--tq-950);
+      animation: fadePop 0.35s ease both;
+    }
+
+    /* Songs / Vinyl Player */
+    .now-playing-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 12px;
+      background-color: var(--tq-white);
+      border: 2.5px solid var(--tq-800);
+      border-radius: 14px;
+    }
+
+    .vinyl-wrap {
+      flex: 0 0 84px;
+      width: 84px;
+      height: 84px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vinyl-svg {
+      width: 84px;
+      height: 84px;
+      display: block;
+      animation: spinDisc 5s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .now-playing-row.playing .vinyl-svg {
+      animation-play-state: running;
+    }
+
+    .vinyl-cover-img {
+      display: none;
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gd-700);
+      animation: spinDisc 5s linear infinite;
+      animation-play-state: paused;
+      pointer-events: none;
+    }
+
+    .now-playing-row.has-cover .vinyl-cover-img {
+      display: block;
+    }
+
+    .now-playing-row.has-cover.playing .vinyl-cover-img {
+      animation-play-state: running;
+    }
+
+    .vinyl-spindle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--tq-white);
+      border: 2px solid var(--tq-950);
+      pointer-events: none;
+    }
+
+    .track-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .track-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--tq-950);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+
+    .track-artist {
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.76rem;
+      color: var(--tq-800);
+      line-height: 1.35;
+    }
+
+    .track-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--tq-100);
+      border: 1.5px solid var(--tq-600);
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--tq-800);
+    }
+
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .seek-bar {
+      width: 100%;
+      accent-color: var(--tq-800);
+      cursor: pointer;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--tq-900);
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .ctrl-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2.5px solid var(--tq-950);
+      background-color: var(--tq-white);
+      color: var(--tq-950);
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 var(--tq-950);
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      background-color: var(--tq-100);
+    }
+
+    .ctrl-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--tq-950);
+    }
+
+    .ctrl-btn.play-main {
+      width: 54px;
+      height: 54px;
+      font-size: 1.2rem;
+      background-color: var(--tq-800);
+      color: var(--gd-100);
+      box-shadow: 0 4px 0 var(--gd-600);
+    }
+
+    .ctrl-btn.play-main:hover {
+      background-color: var(--gd-600);
+      color: var(--tq-950);
+      box-shadow: 0 4px 0 var(--tq-800);
+    }
+
+    .player-status {
+      min-height: 1.2em;
+      text-align: center;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gd-900);
+    }
+
+    .playlist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .playlist-item {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 2px solid var(--tq-200);
+      background-color: var(--tq-white);
+      color: var(--tq-950);
+      cursor: pointer;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .playlist-item:hover {
+      background-color: var(--tq-100);
+      border-color: var(--tq-600);
+    }
+
+    .playlist-item.active {
+      background-color: var(--gd-100);
+      border-color: var(--gd-800);
+    }
+
+    .playlist-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .track-num {
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: var(--tq-800);
+      color: var(--gd-100);
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .playlist-item.active .track-num {
+      background-color: var(--gd-800);
+      color: var(--tq-white);
+    }
+
+    .playlist-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .playlist-tag {
+      flex: 0 0 auto;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--tq-700);
+    }
+
+    .playlist-item.active .playlist-tag {
+      color: var(--gd-900);
+    }
+
+    /* ================= ANIMATIONS ================= */
+    @keyframes fadePop {
+      0% { opacity: 0; transform: translateY(10px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes cardEnter {
+      0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes gentleWiggle {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(var(--tilt, -3deg)); }
+      50% { transform: rotate(calc(var(--tilt, -3deg) + 2.5deg)); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
+    @keyframes pulseLift {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    @keyframes flickerFlame {
+      0% { transform: scale(0.95, 1) rotate(-3deg); }
+      100% { transform: scale(1.06, 1.08) rotate(3deg); }
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.85; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-18px); }
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes confettiFall {
+      0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(520px) rotate(540deg); }
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1060px) {
+      .swipe-hint {
+        display: block;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .gallery-wall {
+        min-height: 0;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        justify-items: center;
+        padding: 8px 0;
+      }
+
+      .frame-item,
+      .wall-sticker {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+      }
+
+      .f8 {
+        grid-column: span 2;
+      }
+
+      .wall-doodle,
+      .miss-note {
+        display: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .cake-songs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      body.gingham-mode {
+        padding: 14px;
+      }
+
+      .welcome-top-row {
+        padding-left: 0;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .welcome-word-hello { max-width: 225px; }
+      .welcome-bottom-row { padding-right: 0; justify-content: center; }
+      .welcome-word-welcome { max-width: 340px; }
+      .welcome-slot { flex: 0 0 96px; width: 96px; height: 96px; }
+      .welcome-slot .slot-hint { display: none; }
+
+      .card { min-height: 390px; padding: 24px 18px 28px; }
+      .arc-title text { font-size: 21px; }
+      .gif-slot { width: 162px; height: 146px; }
+      .sub-question { font-size: 1.25rem; }
+
+      .birthday-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 28px 18px 26px;
+        gap: 20px;
+      }
+
+      .bday-left { align-items: center; flex: none; width: 100%; }
+      .script-line { margin-left: 0; }
+      .bday-actions { justify-content: center; margin-top: 16px; }
+
+      .bday-right { flex: none; width: 268px; height: 298px; }
+      .stamp-wrap { width: 134px; height: 158px; }
+      .hand-note { top: 54px; right: 2px; font-size: 1.48rem; }
+      .charm-badge { top: 132px; left: 118px; }
+
+      .gift-row { gap: 18px; }
+      .gift-box-btn { width: 142px; }
+      .gift-box-svg { width: 132px; height: 132px; }
+
+      .letter-card { padding: 24px 18px; }
+      .letter-top { flex-direction: column; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
 <body>
-  <canvas id="confetti"></canvas>
+  <!-- ================= SLIDE 1: XIN CHÀO / CHÀO MỪNG ================= -->
+  <button type="button" class="screen active" id="screen-welcome" aria-label="Mở thiệp chúc mừng sinh nhật">
+    <div class="welcome-board">
+      <div class="welcome-top-row">
+        <svg class="welcome-word-hello" viewBox="0 0 460 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Xin chào">
+          <defs>
+            <mask id="stampTextureHello">
+              <rect width="460" height="168" fill="#ffffff" />
+              <g fill="#000000">
+                <circle cx="32" cy="48" r="2.2" /><circle cx="62" cy="82" r="1.8" /><circle cx="88" cy="36" r="2" />
+                <circle cx="114" cy="108" r="2.4" /><circle cx="148" cy="64" r="1.7" /><circle cx="182" cy="126" r="2.2" />
+                <circle cx="218" cy="52" r="1.9" /><circle cx="252" cy="94" r="2.5" /><circle cx="278" cy="38" r="1.8" />
+                <circle cx="312" cy="118" r="2.1" /><circle cx="344" cy="68" r="2" /><circle cx="382" cy="102" r="2.3" />
+                <circle cx="408" cy="44" r="1.6" /><circle cx="46" cy="132" r="1.9" /><circle cx="132" cy="30" r="1.8" />
+                <circle cx="234" cy="134" r="2.1" /><circle cx="296" cy="82" r="1.7" /><circle cx="362" cy="34" r="2.2" />
+              </g>
+            </mask>
+          </defs>
+          <text x="8" y="136" mask="url(#stampTextureHello)" fill="#0f6661" font-family="Anton, Impact, 'Arial Black', sans-serif" font-size="96" letter-spacing="3">HÚI ƠIII</text>
+        </svg>
 
-  <div class="stage" id="stage">
-    <div class="hint" id="hint">Tap the gift to unwrap it</div>
-    <div class="gift-wrap" id="giftWrap" role="button" tabindex="0" aria-label="Open gift box">
-      <div class="gift">
-        <div class="face front"></div>
-        <div class="face back"></div>
-        <div class="face right"></div>
-        <div class="face left"></div>
-        <div class="face bottom"></div>
-        <div class="lid"><div class="bow"></div></div>
+        <div class="media-slot welcome-slot" data-slot="welcomeMedia">
+          <img class="slot-img" src="" alt="Nhãn dán hoặc GIF chào mừng" />
+          <div class="slot-fallback">
+            <span class="slot-badge">GIF / PNG</span>
+            <span class="slot-title">Nhãn dán chào</span>
+            <span class="slot-hint">welcomeMedia</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="welcome-bottom-row">
+        <svg class="welcome-word-welcome" viewBox="0 0 580 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chào mừng">
+          <defs>
+            <mask id="stampTextureWelcome">
+              <rect width="580" height="168" fill="#ffffff" />
+              <g fill="#000000">
+                <circle cx="28" cy="64" r="2.1" /><circle cx="62" cy="102" r="2.4" /><circle cx="94" cy="44" r="1.8" />
+                <circle cx="128" cy="128" r="2.2" /><circle cx="164" cy="70" r="1.9" /><circle cx="198" cy="112" r="2.3" />
+                <circle cx="232" cy="52" r="1.8" /><circle cx="268" cy="96" r="2.1" /><circle cx="304" cy="58" r="2.4" />
+                <circle cx="340" cy="122" r="2" /><circle cx="376" cy="74" r="2.2" /><circle cx="412" cy="108" r="1.9" />
+                <circle cx="448" cy="48" r="2.3" /><circle cx="484" cy="116" r="2.1" /><circle cx="518" cy="68" r="1.8" />
+                <circle cx="546" cy="102" r="2.4" /><circle cx="44" cy="136" r="1.8" /><circle cx="182" cy="36" r="2" />
+                <circle cx="286" cy="132" r="2.2" /><circle cx="394" cy="44" r="1.7" /><circle cx="502" cy="130" r="2.1" />
+              </g>
+            </mask>
+          </defs>
+          <text x="8" y="136" mask="url(#stampTextureWelcome)" fill="#0f6661" font-family="Anton, Impact, 'Arial Black', sans-serif" font-size="96" letter-spacing="3">HÚI IU CỤA ANHH</text>
+        </svg>
       </div>
     </div>
+    <span class="welcome-prompt">Chọt chọt đy</span>
+  </button>
 
+  <!-- ================= SLIDE 2: LỜI MỜI MỞ QUÀ ================= -->
+  <section class="screen" id="screen-ask" aria-label="Lời mời mở quà">
     <div class="card">
-      <h1 id="heading"></h1>
-      <p id="message"></p>
-      <div class="scratch-label">Scratch below to reveal your gift</div>
-      <div class="scratch-box">
-        <span class="prize-text" id="prize"></span>
-        <canvas id="scratchCanvas" width="600" height="200"></canvas>
+      <svg class="arc-title" viewBox="0 0 500 136" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><path id="arcAsk" d="M 16,124 Q 250,20 484,124" /></defs>
+        <text><textPath id="arcAskText" href="#arcAsk" startOffset="50%" text-anchor="middle"></textPath></text>
+      </svg>
+
+      <div class="media-slot gif-slot" data-slot="askGif">
+        <img class="slot-img" src="" alt="GIF hỏi mở quà dễ thương" />
+        <div class="slot-fallback">
+          <span class="slot-badge">GIF</span>
+          <span class="slot-title">GIF trang 2</span>
+          <span class="slot-hint">askGif</span>
+        </div>
       </div>
-      <div class="sig" id="signature"></div>
-      <button class="replay" id="replayBtn">Wrap it again</button>
+
+      <p class="sub-question" id="askSubtext">Húi mún coi hem?</p>
+      <div class="btn-row">
+        <button type="button" class="btn-retro" id="askYesBtn">Cóa</button>
+        <button type="button" class="btn-retro" id="askNoBtn">Hong thèm</button>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <!-- ================= DETOUR: SAO LẠI TỪ CHỐI CHỨ? ================= -->
+  <section class="screen" id="screen-no" aria-label="Thử lại nhé">
+    <div class="card">
+      <svg class="arc-title" viewBox="0 0 500 136" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><path id="arcNo" d="M 16,124 Q 250,20 484,124" /></defs>
+        <text><textPath href="#arcNo" startOffset="50%" text-anchor="middle">HÚIIIII!!!</textPath></text>
+      </svg>
+
+      <div class="media-slot gold-slot gif-slot" data-slot="noGif">
+        <img class="slot-img" src="" alt="GIF hờn dỗi" />
+        <div class="slot-fallback">
+          <span class="slot-badge">GIF</span>
+          <span class="slot-title">GIF hờn dỗi</span>
+          <span class="slot-hint">noGif</span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-retro btn-wide" id="tryAgainBtn">Nói chứ cóa</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 3: BẠN CÓ HÁO HỨC KHÔNG? ================= -->
+  <section class="screen" id="screen-excited" aria-label="Kiểm tra độ háo hức">
+    <div class="card">
+      <svg class="arc-title" viewBox="0 0 500 136" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><path id="arcExcited" d="M 16,124 Q 250,20 484,124" /></defs>
+        <text><textPath id="arcExcitedText" href="#arcExcited" startOffset="50%" text-anchor="middle"></textPath></text>
+      </svg>
+
+      <div class="media-slot gif-slot" data-slot="excitedGif">
+        <img class="slot-img" src="" alt="GIF háo hức" />
+        <div class="slot-fallback">
+          <span class="slot-badge">GIF</span>
+          <span class="slot-title">GIF trang 3</span>
+          <span class="slot-hint">excitedGif</span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-retro" id="excitedYesBtn">Cóa!!</button>
+        <button type="button" class="btn-retro" id="excitedNoBtn">Hong thèm</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 4: THIỆP CHÚC MỪNG SINH NHẬT ================= -->
+  <section class="screen" id="screen-happy" aria-label="Thiệp Chúc Mừng Sinh Nhật">
+    <div class="card birthday-card" id="birthdayCard">
+      <div class="bday-left">
+        <div class="happy-line reveal-1"><span id="happyWord">Chúc mừng</span></div>
+
+        <div class="doodle-star-row reveal-2" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18,3 L22,13 L33,14 L24,21 L27,32 L18,26 L9,32 L12,21 L3,14 L14,13 Z" fill="none" stroke="#0f6661" stroke-width="2.4" stroke-linejoin="round" />
+          </svg>
+          <svg width="28" height="22" viewBox="0 0 28 22" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14,2 L17,9 L24,11 L17,13 L14,20 L11,13 L4,11 L11,9 Z" fill="#f2c14e" stroke="#a67710" stroke-width="1.5" />
+          </svg>
+        </div>
+
+        <div class="script-line reveal-3">
+          <span id="occasionWord">Sinh nhật!</span>
+          <svg width="22" height="24" viewBox="0 0 22 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M11,2 L14,10 L21,12 L14,14 L11,22 L8,14 L1,12 L8,10 Z" fill="#74d9cf" stroke="#0f6661" stroke-width="1.2" />
+          </svg>
+        </div>
+
+        <div class="cutie-line reveal-4">
+          <span id="nicknameWord">Người thương</span>
+          <svg width="26" height="24" viewBox="0 0 26 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M13,7 C9,1 1,6 6,14 L13,21 L20,14 C25,6 17,1 13,7 Z" fill="#f2c14e" stroke="#a67710" stroke-width="1.8" />
+          </svg>
+        </div>
+
+        <div class="bday-actions reveal-5">
+          <button type="button" class="btn-pill" id="openGiftsBtn">Mở quà →</button>
+        </div>
+      </div>
+
+      <div class="bday-right reveal-4">
+        <span class="hand-note" id="sideNote">ước đi nào!</span>
+
+        <div class="stamp-wrap stamp-one">
+          <svg class="stamp-svg" viewBox="0 0 150 176" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="8" y="8" width="134" height="160" fill="#0f6661" />
+            <g fill="#fcfffe">
+              <circle cx="19" cy="8" r="4.5" /><circle cx="35" cy="8" r="4.5" /><circle cx="51" cy="8" r="4.5" /><circle cx="67" cy="8" r="4.5" />
+              <circle cx="83" cy="8" r="4.5" /><circle cx="99" cy="8" r="4.5" /><circle cx="115" cy="8" r="4.5" /><circle cx="131" cy="8" r="4.5" />
+              <circle cx="19" cy="168" r="4.5" /><circle cx="35" cy="168" r="4.5" /><circle cx="51" cy="168" r="4.5" /><circle cx="67" cy="168" r="4.5" />
+              <circle cx="83" cy="168" r="4.5" /><circle cx="99" cy="168" r="4.5" /><circle cx="115" cy="168" r="4.5" /><circle cx="131" cy="168" r="4.5" />
+              <circle cx="8" cy="16" r="4.5" /><circle cx="8" cy="32" r="4.5" /><circle cx="8" cy="48" r="4.5" /><circle cx="8" cy="64" r="4.5" />
+              <circle cx="8" cy="80" r="4.5" /><circle cx="8" cy="96" r="4.5" /><circle cx="8" cy="112" r="4.5" /><circle cx="8" cy="128" r="4.5" />
+              <circle cx="8" cy="144" r="4.5" /><circle cx="8" cy="160" r="4.5" />
+              <circle cx="142" cy="16" r="4.5" /><circle cx="142" cy="32" r="4.5" /><circle cx="142" cy="48" r="4.5" /><circle cx="142" cy="64" r="4.5" />
+              <circle cx="142" cy="80" r="4.5" /><circle cx="142" cy="96" r="4.5" /><circle cx="142" cy="112" r="4.5" /><circle cx="142" cy="128" r="4.5" />
+              <circle cx="142" cy="144" r="4.5" /><circle cx="142" cy="160" r="4.5" />
+            </g>
+            <rect x="18" y="18" width="114" height="140" fill="#fcfffe" />
+          </svg>
+          <div class="media-slot cover-fit stamp-slot" data-slot="photo1">
+            <img class="slot-img" src="" alt="Ảnh sinh nhật 1" />
+            <div class="slot-fallback">
+              <span class="slot-badge">Ảnh 1</span>
+              <span class="slot-title">Thêm ảnh</span>
+              <span class="slot-hint">photo1</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stamp-wrap stamp-two">
+          <svg class="stamp-svg" viewBox="0 0 150 176" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="8" y="8" width="134" height="160" fill="#a67710" />
+            <g fill="#fcfffe">
+              <circle cx="19" cy="8" r="4.5" /><circle cx="35" cy="8" r="4.5" /><circle cx="51" cy="8" r="4.5" /><circle cx="67" cy="8" r="4.5" />
+              <circle cx="83" cy="8" r="4.5" /><circle cx="99" cy="8" r="4.5" /><circle cx="115" cy="8" r="4.5" /><circle cx="131" cy="8" r="4.5" />
+              <circle cx="19" cy="168" r="4.5" /><circle cx="35" cy="168" r="4.5" /><circle cx="51" cy="168" r="4.5" /><circle cx="67" cy="168" r="4.5" />
+              <circle cx="83" cy="168" r="4.5" /><circle cx="99" cy="168" r="4.5" /><circle cx="115" cy="168" r="4.5" /><circle cx="131" cy="168" r="4.5" />
+              <circle cx="8" cy="16" r="4.5" /><circle cx="8" cy="32" r="4.5" /><circle cx="8" cy="48" r="4.5" /><circle cx="8" cy="64" r="4.5" />
+              <circle cx="8" cy="80" r="4.5" /><circle cx="8" cy="96" r="4.5" /><circle cx="8" cy="112" r="4.5" /><circle cx="8" cy="128" r="4.5" />
+              <circle cx="8" cy="144" r="4.5" /><circle cx="8" cy="160" r="4.5" />
+              <circle cx="142" cy="16" r="4.5" /><circle cx="142" cy="32" r="4.5" /><circle cx="142" cy="48" r="4.5" /><circle cx="142" cy="64" r="4.5" />
+              <circle cx="142" cy="80" r="4.5" /><circle cx="142" cy="96" r="4.5" /><circle cx="142" cy="112" r="4.5" /><circle cx="142" cy="128" r="4.5" />
+              <circle cx="142" cy="144" r="4.5" /><circle cx="142" cy="160" r="4.5" />
+            </g>
+            <rect x="18" y="18" width="114" height="140" fill="#fcfffe" />
+          </svg>
+          <div class="media-slot gold-slot cover-fit stamp-slot" data-slot="photo2">
+            <img class="slot-img" src="" alt="Ảnh sinh nhật 2" />
+            <div class="slot-fallback">
+              <span class="slot-badge">Ảnh 2</span>
+              <span class="slot-title">Thêm ảnh</span>
+              <span class="slot-hint">photo2</span>
+            </div>
+          </div>
+        </div>
+
+        <svg class="charm-badge" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="18" cy="18" r="15" fill="#0f6661" stroke="#fcfffe" stroke-width="2.5" />
+          <circle cx="18" cy="18" r="9.5" fill="#fcfffe" />
+          <circle cx="18" cy="18" r="5.5" fill="#2ec4b6" />
+          <circle cx="18" cy="18" r="2.5" fill="#f2c14e" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HUB: 4 HỘP QUÀ (KHÔNG GHI NHÃN) ================= -->
+  <section class="screen" id="screen-boxes" aria-label="Chọn một hộp quà">
+    <div class="hub-header">
+      <h1 class="hub-title">Chọn một món quà!</h1>
+      <span class="hub-count" id="openedCount">0 / 4 đã mở</span>
+    </div>
+
+    <div class="gift-grid">
+      <div class="gift-row" id="giftRowTop"></div>
+      <div class="gift-row" id="giftRowBottom"></div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn-pill pill-tq" id="backToIntroBtn">← Xem lại từ đầu</button>
+    </div>
+  </section>
+
+  <!-- ================= GIFT 1: NHỮNG KỶ NIỆM ĐẸP NHẤT ================= -->
+  <section class="screen" id="screen-gift1" aria-label="Những kỷ niệm đẹp nhất">
+    <header class="memories-header">
+      <div class="memories-top-line">
+        <svg width="28" height="28" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M10,12 C7,7 1,11 5,17 L10,22 L15,17 C19,11 13,7 10,12 Z" fill="#0f6661" />
+          <path d="M23,8 C20,4 15,7 18,12 L23,16 L28,12 C31,7 26,4 23,8 Z" fill="#f2c14e" />
+        </svg>
+        <span class="memories-script">Những</span>
+        <svg width="40" height="28" viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="6" width="36" height="20" rx="4" fill="#0f6661" stroke="#083b38" stroke-width="2" />
+          <rect x="11" y="2" width="12" height="6" rx="2" fill="#2ec4b6" stroke="#083b38" stroke-width="1.5" />
+          <circle cx="20" cy="16" r="7" fill="#fcfffe" stroke="#f2c14e" stroke-width="2.5" />
+          <circle cx="20" cy="16" r="3" fill="#083b38" />
+          <rect x="30" y="9" width="4" height="3" fill="#ffe082" />
+        </svg>
+      </div>
+
+      <div class="cutout-word" aria-label="KỶ NIỆM">
+        <span class="cutout-tile t1">K</span>
+        <span class="cutout-tile t2">Ỷ</span>
+        <span class="cutout-tile t3">N</span>
+        <span class="cutout-tile t4">I</span>
+        <span class="cutout-tile t5">Ệ</span>
+        <span class="cutout-tile t6">M</span>
+      </div>
+
+      <div class="memories-subrow">
+        <svg width="26" height="26" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="14" cy="7" r="5" fill="#74d9cf" /><circle cx="21" cy="12" r="5" fill="#74d9cf" />
+          <circle cx="18" cy="20" r="5" fill="#74d9cf" /><circle cx="10" cy="20" r="5" fill="#74d9cf" />
+          <circle cx="7" cy="12" r="5" fill="#74d9cf" /><circle cx="14" cy="14" r="4" fill="#f2c14e" />
+        </svg>
+        <span class="tape-label">ĐẸP NHẤT</span>
+        <svg width="26" height="26" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="14" cy="7" r="5" fill="#ffe082" /><circle cx="21" cy="12" r="5" fill="#ffe082" />
+          <circle cx="18" cy="20" r="5" fill="#ffe082" /><circle cx="10" cy="20" r="5" fill="#ffe082" />
+          <circle cx="7" cy="12" r="5" fill="#ffe082" /><circle cx="14" cy="14" r="4" fill="#2ec4b6" />
+        </svg>
+      </div>
+    </header>
+
+    <div class="clothesline-viewport">
+      <div class="clothesline-stage" id="clotheslineStage"></div>
+    </div>
+    <p class="swipe-hint">← Vuốt dọc dây để xem đủ 8 bức ảnh →</p>
+
+    <div class="btn-row">
+      <button type="button" class="btn-retro" data-goto="boxes">Chọn quà khác</button>
+    </div>
+  </section>
+
+  <!-- ================= GIFT 2: BỨC THƯ ================= -->
+  <section class="screen" id="screen-gift2" aria-label="Bức thư dành cho em">
+    <div class="card letter-card">
+      <div class="letter-top">
+        <div class="letter-heading-wrap">
+          <span class="letter-kicker">Quà 2 · Bức thư</span>
+          <h2 class="letter-title" id="letterTitle">Những điều khiến anh thích em</h2>
+        </div>
+        <div class="media-slot gold-slot letter-gif-slot" data-slot="letterGif">
+          <img class="slot-img" src="" alt="GIF lá thư dễ thương" />
+          <div class="slot-fallback">
+            <span class="slot-badge">GIF</span>
+            <span class="slot-title">GIF lá thư</span>
+            <span class="slot-hint">letterGif</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="letter-salutation" id="letterSalutation"></p>
+      <p class="letter-intro" id="letterIntro"></p>
+      <ol class="fall-list" id="fallList"></ol>
+
+      <div class="letter-signoff-row">
+        <div class="letter-closing">
+          <span id="letterClosing"></span>
+          <span class="letter-sig" id="letterSignature"></span>
+        </div>
+        <svg class="wax-seal" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M30,3 C36,3 41,7 46,10 C52,14 57,21 57,30 C57,38 52,46 45,51 C39,56 32,57 25,56 C16,55 9,49 5,41 C2,33 3,22 9,15 C14,8 22,3 30,3 Z" fill="#d9a429" stroke="#7a5508" stroke-width="2.5" />
+          <circle cx="30" cy="30" r="18" fill="#f2c14e" stroke="#a67710" stroke-width="2" />
+          <path d="M30,24 C26,18 18,22 22,30 L30,39 L38,30 C42,22 34,18 30,24 Z" fill="#0f6661" />
+        </svg>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-retro" data-goto="boxes">Chọn quà khác</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GIFT 3: KHUNG HÌNH CỦA CHÚNG MÌNH ================= -->
+  <section class="screen" id="screen-gift3" aria-label="Những khung hình của chúng mình">
+    <header class="framed-header">
+      <h2 class="framed-title"><em>Những khung hình</em> của chúng mình</h2>
+      <svg width="30" height="26" viewBox="0 0 32 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="24" rx="3" fill="#f2c14e" stroke="#083b38" stroke-width="2" />
+        <rect x="6" y="6" width="20" height="16" fill="#d2f5f1" />
+        <polygon points="6,22 13,13 19,19 23,15 26,22" fill="#0f6661" />
+        <circle cx="21" cy="10" r="2.5" fill="#d9a429" />
+      </svg>
+      <svg width="26" height="24" viewBox="0 0 26 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M13,7 C9,1 1,6 6,14 L13,21 L20,14 C25,6 17,1 13,7 Z" fill="#2ec4b6" stroke="#083b38" stroke-width="2" />
+      </svg>
+    </header>
+
+    <div class="gallery-wall" id="galleryWall">
+      <!-- Frame 1: Circle Mirror -->
+      <div class="frame-item f1">
+        <svg class="frame-svg" viewBox="0 0 124 152" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polyline points="62,6 28,46 96,46" fill="none" stroke="#083b38" stroke-width="2.2" />
+          <circle cx="62" cy="6" r="3" fill="#f2c14e" stroke="#083b38" stroke-width="1.5" />
+          <circle cx="62" cy="90" r="56" fill="#fcfffe" stroke="#083b38" stroke-width="3" />
+          <circle cx="62" cy="90" r="49" fill="#e9faf8" stroke="#0f6661" stroke-width="2" />
+        </svg>
+        <div class="media-slot cover-fit circle-slot frame-photo-slot" data-slot="framed1" style="left:16px;top:44px;width:92px;height:92px;">
+          <img class="slot-img" src="" alt="Khung ảnh kỷ niệm 1" />
+          <div class="slot-fallback">
+            <span class="slot-badge">1</span>
+            <span class="slot-hint">framed1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frame 2: Scalloped Vertical Rectangle -->
+      <div class="frame-item f2">
+        <svg class="frame-svg" viewBox="0 0 128 174" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="64" cy="14" rx="7" ry="11" fill="none" stroke="#0f6661" stroke-width="3" />
+          <rect x="12" y="24" width="104" height="138" rx="6" fill="#fcfffe" stroke="#0f6661" stroke-width="3" />
+          <g fill="#74d9cf" stroke="#083b38" stroke-width="1.5">
+            <circle cx="24" cy="24" r="5.5" /><circle cx="40" cy="24" r="5.5" /><circle cx="56" cy="24" r="5.5" /><circle cx="72" cy="24" r="5.5" /><circle cx="88" cy="24" r="5.5" /><circle cx="104" cy="24" r="5.5" />
+            <circle cx="24" cy="162" r="5.5" /><circle cx="40" cy="162" r="5.5" /><circle cx="56" cy="162" r="5.5" /><circle cx="72" cy="162" r="5.5" /><circle cx="88" cy="162" r="5.5" /><circle cx="104" cy="162" r="5.5" />
+            <circle cx="12" cy="40" r="5.5" /><circle cx="12" cy="56" r="5.5" /><circle cx="12" cy="72" r="5.5" /><circle cx="12" cy="88" r="5.5" /><circle cx="12" cy="104" r="5.5" /><circle cx="12" cy="120" r="5.5" /><circle cx="12" cy="136" r="5.5" /><circle cx="12" cy="150" r="5.5" />
+            <circle cx="116" cy="40" r="5.5" /><circle cx="116" cy="56" r="5.5" /><circle cx="116" cy="72" r="5.5" /><circle cx="116" cy="88" r="5.5" /><circle cx="116" cy="104" r="5.5" /><circle cx="116" cy="120" r="5.5" /><circle cx="116" cy="136" r="5.5" /><circle cx="116" cy="150" r="5.5" />
+          </g>
+          <rect x="20" y="32" width="88" height="122" fill="#e9faf8" stroke="#083b38" stroke-width="2" />
+        </svg>
+        <div class="media-slot cover-fit frame-photo-slot" data-slot="framed2" style="left:22px;top:34px;width:84px;height:118px;">
+          <img class="slot-img" src="" alt="Khung ảnh kỷ niệm 2" />
+          <div class="slot-fallback">
+            <span class="slot-badge">2</span>
+            <span class="slot-hint">framed2</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frame 3: Scalloped Circle Rosette -->
+      <div class="frame-item f3">
+        <svg class="frame-svg" viewBox="0 0 132 162" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="66" cy="14" rx="6" ry="11" fill="none" stroke="#a67710" stroke-width="3" />
+          <circle cx="66" cy="92" r="59" fill="#ffe082" stroke="#a67710" stroke-width="2.5" stroke-dasharray="10 5" />
+          <circle cx="66" cy="92" r="51" fill="#fcfffe" stroke="#083b38" stroke-width="2.5" />
+        </svg>
+        <div class="media-slot gold-slot cover-fit circle-slot frame-photo-slot" data-slot="framed3" style="left:19px;top:45px;width:94px;height:94px;">
+          <img class="slot-img" src="" alt="Khung ảnh kỷ niệm 3" />
+          <div class="slot-fallback">
+            <span class="slot-badge">3</span>
+            <span class="slot-hint">framed3</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frame 4: Vintage Dotted Rectangle -->
+      <div class="frame-item f4">
+        <svg class="frame-svg" viewBox="0 0 124 164" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polyline points="62,6 18,36 106,36" fill="none" stroke="#083b38" stroke-width="2.2" />
+          <circle cx="62" cy="6" r="3" fill="#2ec4b6" stroke="#083b38" stroke-width="1.5" />
+          <rect x="10" y="34" width="104" height="122" rx="4" fill="#fcfffe" stroke="#0f6661" stroke-width="3" />
+          <rect x="17" y="41" width="90" height="108" fill="none" stroke="#d9a429" stroke-width="2.5" stroke-dasharray="3 5" />
+          <rect x="23" y="47" width="78" height="96" fill="#e9faf8" stroke="#083b38" stroke-width="1.8" />
+        </svg>
+        <div class="media-slot cover-fit frame-photo-slot" data-slot="framed4" style="left:25px;top:49px;width:74px;height:92px;">
+          <img class="slot-img" src="" alt="Khung ảnh kỷ niệm 4" />
+          <div class="slot-fallback">
+            <span class="slot-badge">4</span>
+            <span class="slot-hint">framed4</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frame 5: Bold Sketchy Double Rectangle -->
+      <div class="frame-item f5">
+        <svg class="frame-svg" viewBox="0 0 134 186" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polyline points="67,8 22,42 112,42" fill="none" stroke="#083b38" stroke-width="2.4" />
+          <circle cx="67" cy="8" r="3" fill="#f2c14e" stroke="#083b38" stroke-width="1.5" />
+          <polygon points="10,42 124,40 122,178 12,176" fill="#fcfffe" stroke="#083b38" stroke-width="3.5" />
+          <polygon points="18,50 116,48 114,168 20,168" fill="#d2f5f1" stroke="#0f6661" stroke-width="2.5" />
+        </svg>
+        <div class="media-slot cover-fit frame-photo-slot" data-slot="framed5" style="left:22px;top:52px;width:90px;height:112px;">
+          <img class="slot-img" src="" alt="Khung ảnh kỷ niệm 5" />
+          <div class="slot-fallback">
+            <span class="slot-badge">5</span>
+            <span class="slot-hint">framed5</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frame 6: Tall Vertical Oval -->
+      <div class="frame-item f6">
+        <svg class="frame-svg" viewBox="0 0 120 216" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="60" cy="18" rx="8" ry="14" fill="none" stroke="#083b38" stroke-width="3" />
+          <ellipse cx="60" cy="122" rx="52" ry="86" fill="#fcfffe" stroke="#083b38" stroke-width="3.5" />
+          <ellipse cx="60" cy="122" rx="44" ry="77" fill="#fff4cc" stroke="#d9a429" stroke-width="2.5" />
+        </svg>
+        <div class="media-slot gold-slot cover-fit oval-slot frame-photo-slot" data-slot="framed6" style="left:19px;top:49px;width:82px;height:146px;">
+          <img class="slot-img" src="" alt="Khung ảnh kỷ niệm 6" />
+          <div class="slot-fallback">
+            <span class="slot-badge">6</span>
+            <span class="slot-hint">framed6</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frame 7: Classic Nested Square -->
+      <div class="frame-item f7">
+        <svg class="frame-svg" viewBox="0 0 122 144" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polyline points="61,6 18,32 104,32" fill="none" stroke="#083b38" stroke-width="2" />
+          <rect x="10" y="30" width="102" height="106" fill="#0f6661" stroke="#083b38" stroke-width="2.5" />
+          <rect x="17" y="37" width="88" height="92" fill="#f2c14e" stroke="#083b38" stroke-width="1.8" />
+          <rect x="22" y="42" width="78" height="82" fill="#fcfffe" />
+        </svg>
+        <div class="media-slot cover-fit frame-photo-slot" data-slot="framed7" style="left:24px;top:44px;width:74px;height:78px;">
+          <img class="slot-img" src="" alt="Khung ảnh kỷ niệm 7" />
+          <div class="slot-fallback">
+            <span class="slot-badge">7</span>
+            <span class="slot-hint">framed7</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frame 8: Ornate Baroque Landscape -->
+      <div class="frame-item f8">
+        <svg class="frame-svg" viewBox="0 0 204 172" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polyline points="102,6 42,32 162,32" fill="none" stroke="#083b38" stroke-width="2.2" />
+          <circle cx="102" cy="6" r="3" fill="#f2c14e" stroke="#083b38" stroke-width="1.5" />
+          <rect x="8" y="30" width="188" height="134" rx="10" fill="#fcfffe" stroke="#a67710" stroke-width="4" />
+          <rect x="16" y="38" width="172" height="118" rx="6" fill="none" stroke="#2ec4b6" stroke-width="3" stroke-dasharray="10 6" />
+          <circle cx="16" cy="38" r="8" fill="#f2c14e" stroke="#083b38" stroke-width="2" />
+          <circle cx="188" cy="38" r="8" fill="#f2c14e" stroke="#083b38" stroke-width="2" />
+          <circle cx="16" cy="156" r="8" fill="#f2c14e" stroke="#083b38" stroke-width="2" />
+          <circle cx="188" cy="156" r="8" fill="#f2c14e" stroke="#083b38" stroke-width="2" />
+          <rect x="26" y="48" width="152" height="98" fill="#fff4cc" stroke="#083b38" stroke-width="2" />
+        </svg>
+        <div class="media-slot gold-slot cover-fit frame-photo-slot" data-slot="framed8" style="left:28px;top:50px;width:148px;height:94px;">
+          <img class="slot-img" src="" alt="Khung ảnh kỷ niệm 8" />
+          <div class="slot-fallback">
+            <span class="slot-badge">Ảnh 8</span>
+            <span class="slot-hint">framed8</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Decorative Sticker / GIF Placeholders -->
+      <div class="media-slot wall-sticker ws1" data-slot="framedSticker1">
+        <img class="slot-img" src="" alt="Nhãn dán 1" />
+        <div class="slot-fallback">
+          <span class="slot-badge">GIF</span>
+          <span class="slot-hint">framedSticker1</span>
+        </div>
+      </div>
+
+      <div class="media-slot gold-slot wall-sticker ws2" data-slot="framedSticker2">
+        <img class="slot-img" src="" alt="Nhãn dán 2" />
+        <div class="slot-fallback">
+          <span class="slot-badge">GIF</span>
+          <span class="slot-hint">framedSticker2</span>
+        </div>
+      </div>
+
+      <div class="media-slot wall-sticker ws3" data-slot="framedSticker3">
+        <img class="slot-img" src="" alt="Nhãn dán 3" />
+        <div class="slot-fallback">
+          <span class="slot-badge">GIF</span>
+          <span class="slot-hint">framedSticker3</span>
+        </div>
+      </div>
+
+      <div class="media-slot gold-slot wall-sticker ws4" data-slot="framedSticker4">
+        <img class="slot-img" src="" alt="Nhãn dán 4" />
+        <div class="slot-fallback">
+          <span class="slot-badge">GIF</span>
+          <span class="slot-hint">framedSticker4</span>
+        </div>
+      </div>
+
+      <!-- Solid Turquoise & Gold Hand-Drawn Wall Doodles -->
+      <svg class="wall-doodle" style="left:286px;top:92px;" width="34" height="32" viewBox="0 0 36 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M18,9 C12,1 2,8 8,18 L18,28 L28,18 C34,8 24,1 18,9 Z" fill="none" stroke="#0f6661" stroke-width="2.5" />
+      </svg>
+      <svg class="wall-doodle" style="left:606px;top:216px;" width="46" height="34" viewBox="0 0 48 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M14,12 C10,6 2,10 6,17 L14,24 L22,17 C26,10 18,6 14,12 Z" fill="none" stroke="#d9a429" stroke-width="2.5" />
+        <path d="M32,18 C28,12 20,16 24,23 L32,30 L40,23 C44,16 36,12 32,18 Z" fill="none" stroke="#0f6661" stroke-width="2.5" />
+      </svg>
+      <svg class="wall-doodle" style="left:450px;top:396px;" width="28" height="28" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M14,2 L17,10 L26,11 L19,17 L21,26 L14,21 L7,26 L9,17 L2,11 L11,10 Z" fill="#f2c14e" />
+      </svg>
+      <span class="miss-note">Nhớ em ~</span>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn-retro" data-goto="boxes">Chọn quà khác</button>
+    </div>
+  </section>
+
+  <!-- ================= GIFT 4: BÁNH SINH NHẬT & NHẠC ================= -->
+  <section class="screen" id="screen-gift4" aria-label="Bánh sinh nhật và nhạc">
+    <div class="card cake-songs-card">
+      <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+      <header class="gift4-header">
+        <span class="gift4-kicker">Quà 4 · Bánh &amp; Nhạc</span>
+        <h2 class="section-title">Ước một điều &amp; bật nhạc nhé</h2>
+        <p class="section-sub">Chạm vào từng cây nến (hoặc bấm nút) để thổi tắt, rồi mở một bài hát sinh nhật.</p>
+      </header>
+
+      <div class="cake-songs-grid">
+        <!-- Left: Interactive Birthday Cake -->
+        <div class="panel-box">
+          <div class="panel-heading-row">
+            <h3 class="panel-title">Bánh sinh nhật</h3>
+            <span class="panel-pill" id="candleCountPill">5 / 5 đang cháy</span>
+          </div>
+
+          <svg class="cake-svg" viewBox="0 0 264 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bánh sinh nhật có 5 cây nến">
+            <!-- Shadow & Plate -->
+            <ellipse cx="132" cy="214" rx="108" ry="12" fill="#d2f5f1" />
+            <ellipse cx="132" cy="205" rx="112" ry="15" fill="#fcfffe" stroke="#083b38" stroke-width="3" />
+            <ellipse cx="132" cy="203" rx="94" ry="9" fill="#ffe082" stroke="#d9a429" stroke-width="1.5" />
+
+            <!-- Bottom Tier -->
+            <rect x="48" y="146" width="168" height="56" rx="8" fill="#2ec4b6" stroke="#083b38" stroke-width="3" />
+            <rect x="49.5" y="176" width="165" height="12" fill="#f2c14e" />
+            <path d="M 48,154 Q 48,144 60,144 L 204,144 Q 216,144 216,154 L 216,162 C 208,162 208,173 198,173 C 188,173 188,159 178,159 C 168,159 168,174 158,174 C 148,174 148,159 138,159 C 128,159 128,173 118,173 C 108,173 108,159 98,159 C 88,159 88,174 78,174 C 68,174 68,160 58,160 C 52,160 48,162 48,157 Z" fill="#fcfffe" stroke="#083b38" stroke-width="2.5" stroke-linejoin="round" />
+
+            <!-- Bottom tier sprinkles -->
+            <circle cx="72" cy="194" r="3" fill="#ffe082" />
+            <circle cx="102" cy="194" r="3" fill="#fcfffe" />
+            <circle cx="132" cy="194" r="3" fill="#ffe082" />
+            <circle cx="162" cy="194" r="3" fill="#fcfffe" />
+            <circle cx="192" cy="194" r="3" fill="#ffe082" />
+
+            <!-- Top Tier -->
+            <rect x="72" y="96" width="120" height="48" rx="8" fill="#74d9cf" stroke="#083b38" stroke-width="3" />
+            <path d="M 72,106 Q 72,94 86,94 L 178,94 Q 192,94 192,106 L 192,113 C 184,113 184,124 174,124 C 164,124 164,112 154,112 C 144,112 144,126 132,126 C 120,126 120,112 110,112 C 100,112 100,124 90,124 C 80,124 80,114 72,113 Z" fill="#fff4cc" stroke="#083b38" stroke-width="2.5" stroke-linejoin="round" />
+
+            <!-- Top tier sprinkles -->
+            <rect x="92" y="131" width="9" height="4" rx="2" transform="rotate(-18 96 133)" fill="#0f6661" />
+            <rect x="128" y="133" width="9" height="4" rx="2" transform="rotate(14 132 135)" fill="#d9a429" />
+            <rect x="160" y="131" width="9" height="4" rx="2" transform="rotate(-12 164 133)" fill="#0f6661" />
+            <circle cx="114" cy="105" r="2.8" fill="#1aa59c" />
+            <circle cx="148" cy="105" r="2.8" fill="#d9a429" />
+            <circle cx="176" cy="105" r="2.5" fill="#1aa59c" />
+            <circle cx="88" cy="105" r="2.5" fill="#d9a429" />
+
+            <!-- 5 Interactive Candles (populated by script) -->
+            <g id="cakeCandles"></g>
+          </svg>
+
+          <div class="wish-banner" id="wishBanner">Nhắm mắt lại, ước một điều rồi thổi tắt nến nhé.</div>
+
+          <button type="button" class="btn-retro" id="blowAllBtn">Thổi tắt nến</button>
+        </div>
+
+        <!-- Right: Birthday Songs Player -->
+        <div class="panel-box songs-panel">
+          <div class="panel-heading-row">
+            <h3 class="panel-title">Nhạc sinh nhật</h3>
+            <span class="panel-pill" id="playlistCountPill">3 bài hát</span>
+          </div>
+
+          <div class="now-playing-row" id="nowPlayingRow">
+            <div class="vinyl-wrap">
+              <svg class="vinyl-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="50" cy="50" r="47" fill="#083b38" stroke="#0f6661" stroke-width="2" />
+                <path d="M50,10 A40,40 0 0,1 84,30 L74,36 A28,28 0 0,0 50,22 Z" fill="#13827b" opacity="0.7" />
+                <path d="M50,90 A40,40 0 0,1 16,70 L26,64 A28,28 0 0,0 50,78 Z" fill="#13827b" opacity="0.7" />
+                <circle cx="50" cy="50" r="39" fill="none" stroke="#0f6661" stroke-width="1.2" />
+                <circle cx="50" cy="50" r="31" fill="none" stroke="#0f6661" stroke-width="1.2" />
+                <circle cx="50" cy="50" r="22" fill="#f2c14e" stroke="#a67710" stroke-width="2" />
+                <path d="M47,56 L47,42 L57,39 L57,53" fill="none" stroke="#083b38" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="45" cy="56" r="2.8" fill="#083b38" />
+                <circle cx="55" cy="53" r="2.8" fill="#083b38" />
+              </svg>
+              <img class="vinyl-cover-img" id="vinylCoverImg" src="" alt="Ảnh bìa bài hát" />
+              <span class="vinyl-spindle" aria-hidden="true"></span>
+            </div>
+
+            <div class="track-meta">
+              <div class="track-title" id="nowPlayingTitle">Chúc mừng sinh nhật</div>
+              <div class="track-artist" id="nowPlayingArtist">Giai điệu hộp nhạc có sẵn</div>
+              <span class="track-badge" id="trackBadge">Có sẵn</span>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <input type="range" class="seek-bar" id="seekBar" min="0" max="100" step="0.1" value="0" aria-label="Tiến độ bài hát" />
+            <div class="time-row">
+              <span id="currentTimeLabel">0:00</span>
+              <span id="durationLabel">0:13</span>
+            </div>
+          </div>
+
+          <div class="player-controls">
+            <button type="button" class="ctrl-btn" id="prevTrackBtn" aria-label="Bài trước">⏮</button>
+            <button type="button" class="ctrl-btn play-main" id="playPauseBtn" aria-label="Phát nhạc">▶</button>
+            <button type="button" class="ctrl-btn" id="nextTrackBtn" aria-label="Bài tiếp theo">⏭</button>
+          </div>
+
+          <p class="player-status" id="playerStatus" role="status" aria-live="polite"></p>
+
+          <ul class="playlist" id="playlistEl" aria-label="Danh sách bài hát"></ul>
+
+          <audio id="songAudio" preload="metadata"></audio>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-retro" data-goto="boxes">Chọn quà khác</button>
+        <button type="button" class="btn-pill" id="replayAllBtn">Xem lại từ đầu</button>
+      </div>
+    </div>
+  </section>
 
   <script>
-    // 1. CUSTOMIZE YOUR GIFT HERE
+    // =========================================================================
+    // TÙY CHỈNH CHỮ, GIF, ẢNH, LỜI CHÚC & BÀI HÁT TẠI ĐÂY
+    // Đặt file ảnh/nhạc cùng thư mục (nên đặt tên không dấu, vd: "./anh-1.jpg")
+    // =========================================================================
     const GIFT_CONFIG = {
-      title: "Happy Birthday, Alex!",
-      message: "Wishing you a year packed with late-night laughs, good coffee, and great adventures. Here is a tiny surprise to kick it off.",
-      prize: "Dinner on me — your favorite spot, anytime!",
-      signature: "— From Jordan"
+      // Chữ trên các trang mở đầu
+      askArc: "ANH CÓA QUÀ CHOA HÚI NÒ.",
+      askSub: "HÚI MÚN COI HEM?",
+      excitedArc: "THIỆC HEM?",
+      happyWord: "Chúc mừng",
+      occasionWord: "Sinh nhật!",
+      nicknameWord: "NGUYỄN NGỌC YẾN NHI <3",
+      sideNote: "ước đi em iu!",
+
+      // Đường dẫn ảnh/GIF — để "" để giữ khung giữ chỗ
+      media: {
+        // Trang mở đầu
+        welcomeMedia: "",   // vd: "./welcome.gif"
+        askGif: "",         // vd: "./ask.gif"
+        noGif: "",          // vd: "./grumpy.gif"
+        excitedGif: "",     // vd: "./excited.gif"
+        photo1: "",         // vd: "./intro-photo-1.jpg"
+        photo2: "",         // vd: "./intro-photo-2.jpg"
+
+        // Quà 1: 8 ảnh kỷ niệm treo dây
+        memory1: "",
+        memory2: "",
+        memory3: "",
+        memory4: "",
+        memory5: "",
+        memory6: "",
+        memory7: "",
+        memory8: "",
+
+        // Quà 2: GIF trang bức thư
+        letterGif: "",
+
+        // Quà 3: 8 khung ảnh + 4 nhãn dán/GIF
+        framed1: "",
+        framed2: "",
+        framed3: "",
+        framed4: "",
+        framed5: "",
+        framed6: "",
+        framed7: "",
+        framed8: "",
+        framedSticker1: "",
+        framedSticker2: "",
+        framedSticker3: "",
+        framedSticker4: "",
+
+        // Quà 4: Ảnh bìa giữa đĩa than (không bắt buộc)
+        songCover: ""       // vd: "./album-cover.jpg"
+      },
+
+      // Quà 2: Nội dung bức thư
+      letter: {
+        title: "Things that made me fell for you",
+        salutation: "Gửi em iu cụa anh,",
+        intro: "Hôm nay là ngày thiên thần đáng iu mang tên Yến Nhi ga đời - đây là một vài đìều nhỏ khiến anh thích em rất nhìu!",
+        fallForList: [
+          "Cách tiếng cười của em biến những ngày bình thường thành khoảnh khắc anh nhớ lại trước khi ngủ.",
+          "Năng lượng tích cực và sự chủ động của em khi bước ra thế giới bên ngoài.",
+          "Đôi bàn tay bé nhỏ, dáng đi lon ton, cái mũi, và cặp má làm anh chỉ muốn ôm hun pặc pặc.",
+          "Đôi mắt long lanh tròn xoe mỗi khi nhìn anh.",
+          "Cách em luôn theo đuổi những quyết định của mình.",
+          "Những khoảnh khắc cạnh em là khoảng thời gian tuyệt vời nhất."
+        ],
+        closing: "HAPPY BIRTHDAY, MY LOVE!",
+        signature: "Mãi iu emmmm <3"
+      },
+
+      // Quà 4: Lời chúc trên bánh
+      cake: {
+        promptMessage: "Nhắm mắt lại, ước một điều rồi thổi tắt nến nhé.",
+        wishMessage: "Điều ước đã được gửi đi! Chúc em iu tuổi mới luôn rạng rỡ và đạt được mọi điều mong ước."
+      },
+
+      // Quà 4: Danh sách nhạc sinh nhật
+      // Thêm file MP3 (vd: src: "./bai-1.mp3") để phát nhạc của riêng bạn.
+      // Bài 1 tự dùng giai điệu hộp nhạc có sẵn khi src là "".
+      songs: [
+        {
+          title: "Chúc mừng sinh nhật",
+          artist: "Hộp nhạc có sẵn (hoặc thêm file MP3)",
+          src: "",
+          cover: "",
+          builtin: "happyBirthday"
+        },
+        {
+          title: "Bài #2 (Bạn tự chọn)",
+          artist: "Thêm ./song2.mp3 trong GIFT_CONFIG.songs",
+          src: "",
+          cover: "",
+          builtin: null
+        },
+        {
+          title: "Bài #3 (Kỷ niệm đặc biệt)",
+          artist: "Thêm ./song3.mp3 trong GIFT_CONFIG.songs",
+          src: "",
+          cover: "",
+          builtin: null
+        }
+      ]
     };
 
-    document.getElementById("heading").textContent = GIFT_CONFIG.title;
-    document.getElementById("message").textContent = GIFT_CONFIG.message;
-    document.getElementById("prize").textContent = GIFT_CONFIG.prize;
-    document.getElementById("signature").textContent = GIFT_CONFIG.signature;
+    const GIFTS_META = [
+      { id: "gift1", row: "top" },
+      { id: "gift2", row: "top" },
+      { id: "gift3", row: "bottom" },
+      { id: "gift4", row: "bottom" }
+    ];
 
-    // 2. OPEN / RESET GIFT
-    const stage = document.getElementById("stage");
-    const giftWrap = document.getElementById("giftWrap");
-    function openGift() {
-      if (stage.classList.contains("open")) return;
-      stage.classList.add("open");
-      launchConfetti();
-    }
-    giftWrap.addEventListener("click", openGift);
-    giftWrap.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") openGift(); });
-    document.getElementById("replayBtn").addEventListener("click", () => {
-      stage.classList.remove("open");
-      paintScratchLayer();
+    // ================= BIND TEXT & MEDIA =================
+    document.getElementById("arcExcitedText").textContent = GIFT_CONFIG.excitedArc;
+    document.getElementById("happyWord").textContent = GIFT_CONFIG.happyWord;
+    document.getElementById("occasionWord").textContent = GIFT_CONFIG.occasionWord;
+    document.getElementById("nicknameWord").textContent = GIFT_CONFIG.nicknameWord;
+    document.getElementById("sideNote").textContent = GIFT_CONFIG.sideNote;
+
+    document.getElementById("letterTitle").textContent = GIFT_CONFIG.letter.title;
+    document.getElementById("letterSalutation").textContent = GIFT_CONFIG.letter.salutation;
+    document.getElementById("letterIntro").textContent = GIFT_CONFIG.letter.intro;
+    document.getElementById("letterClosing").textContent = GIFT_CONFIG.letter.closing;
+    document.getElementById("letterSignature").textContent = GIFT_CONFIG.letter.signature;
+
+    const fallListEl = document.getElementById("fallList");
+    GIFT_CONFIG.letter.fallForList.forEach((line, idx) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<span class="fall-num">${idx + 1}</span><span></span>`;
+      li.querySelectorAll("span")[1].textContent = line;
+      fallListEl.appendChild(li);
     });
 
-    // 3. SCRATCH-OFF CANVAS (works on touch & mouse)
-    const sCanvas = document.getElementById("scratchCanvas");
-    const sCtx = sCanvas.getContext("2d");
-    let scratching = false;
-
-    function paintScratchLayer() {
-      sCtx.globalCompositeOperation = "source-over";
-      const grad = sCtx.createLinearGradient(0, 0, sCanvas.width, sCanvas.height);
-      grad.addColorStop(0, "#c8a9be");
-      grad.addColorStop(0.5, "#e6d4e0");
-      grad.addColorStop(1, "#b896ad");
-      sCtx.fillStyle = grad;
-      sCtx.fillRect(0, 0, sCanvas.width, sCanvas.height);
-      sCtx.fillStyle = "#5a3d52";
-      sCtx.font = "bold 28px sans-serif";
-      sCtx.textAlign = "center";
-      sCtx.textBaseline = "middle";
-      sCtx.fillText("SCRATCH HERE", sCanvas.width / 2, sCanvas.height / 2);
-      sCtx.globalCompositeOperation = "destination-out";
+    function bindAllMediaSlots() {
+      document.querySelectorAll(".media-slot[data-slot]").forEach((slot) => {
+        const key = slot.getAttribute("data-slot");
+        const img = slot.querySelector(".slot-img");
+        if (!img) return;
+        const manualSrc = (img.getAttribute("src") || "").trim();
+        const cfgSrc = (GIFT_CONFIG.media[key] || "").trim();
+        const finalSrc = cfgSrc || manualSrc;
+        if (!finalSrc) {
+          slot.classList.remove("has-media");
+          return;
+        }
+        img.addEventListener("load", () => slot.classList.add("has-media"));
+        img.addEventListener("error", () => slot.classList.remove("has-media"));
+        img.src = finalSrc;
+        if (img.complete && img.naturalWidth > 0) {
+          slot.classList.add("has-media");
+        }
+      });
     }
-    function scratchAt(clientX, clientY) {
-      const rect = sCanvas.getBoundingClientRect();
-      const x = (clientX - rect.left) * (sCanvas.width / rect.width);
-      const y = (clientY - rect.top) * (sCanvas.height / rect.height);
-      sCtx.beginPath();
-      sCtx.arc(x, y, 36, 0, Math.PI * 2);
-      sCtx.fill();
-    }
-    sCanvas.addEventListener("pointerdown", (e) => { scratching = true; scratchAt(e.clientX, e.clientY); });
-    window.addEventListener("pointerup", () => { scratching = false; });
-    sCanvas.addEventListener("pointermove", (e) => { if (scratching) scratchAt(e.clientX, e.clientY); });
-    paintScratchLayer();
 
-    // 4. CONFETTI BURST
-    const cCanvas = document.getElementById("confetti");
-    const cCtx = cCanvas.getContext("2d");
-    let pieces = [], animId;
-    function resizeConfetti() { cCanvas.width = innerWidth; cCanvas.height = innerHeight; }
-    window.addEventListener("resize", resizeConfetti);
-    resizeConfetti();
+    // ================= BUILD 4 GIFT BOXES (2x2 GRID, NO LABELS) =================
+    const openedGifts = new Set();
+    const openedCountEl = document.getElementById("openedCount");
+
+    function giftBoxSvgMarkup() {
+      return `
+        <svg class="gift-box-svg" viewBox="0 0 168 168" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="84" cy="152" rx="58" ry="11" fill="#d2f5f1" />
+          <polygon points="30,74 84,102 84,154 30,126" fill="#2ec4b6" stroke="#083b38" stroke-width="2.5" stroke-linejoin="round" />
+          <polygon points="84,102 138,74 138,126 84,154" fill="#1aa59c" stroke="#083b38" stroke-width="2.5" stroke-linejoin="round" />
+          <polygon points="50,84 65,92 65,144 50,136" fill="#f2c14e" stroke="#7a5508" stroke-width="1.5" />
+          <polygon points="103,92 118,84 118,136 103,144" fill="#d9a429" stroke="#7a5508" stroke-width="1.5" />
+          <g class="gift-lid">
+            <polygon points="22,60 84,30 146,60 84,92" fill="#74d9cf" stroke="#083b38" stroke-width="2.5" stroke-linejoin="round" />
+            <polygon points="22,60 84,92 84,110 22,78" fill="#4cc9be" stroke="#083b38" stroke-width="2.5" stroke-linejoin="round" />
+            <polygon points="84,92 146,60 146,78 84,110" fill="#2ec4b6" stroke="#083b38" stroke-width="2.5" stroke-linejoin="round" />
+            <polygon points="46,48 60,41 124,72 109,80" fill="#ffe082" stroke="#7a5508" stroke-width="1.4" />
+            <polygon points="108,41 122,48 60,80 45,72" fill="#ffe082" stroke="#7a5508" stroke-width="1.4" />
+            <polygon points="45,72 60,80 60,98 45,90" fill="#f2c14e" stroke="#7a5508" stroke-width="1.4" />
+            <polygon points="109,80 124,72 124,90 109,98" fill="#d9a429" stroke="#7a5508" stroke-width="1.4" />
+            <ellipse cx="62" cy="40" rx="22" ry="11" transform="rotate(-24 62 40)" fill="#f2c14e" stroke="#7a5508" stroke-width="2" />
+            <ellipse cx="106" cy="40" rx="22" ry="11" transform="rotate(24 106 40)" fill="#d9a429" stroke="#7a5508" stroke-width="2" />
+            <ellipse cx="66" cy="30" rx="16" ry="9" transform="rotate(-48 66 30)" fill="#ffe082" stroke="#7a5508" stroke-width="2" />
+            <ellipse cx="102" cy="30" rx="16" ry="9" transform="rotate(48 102 30)" fill="#ffe082" stroke="#7a5508" stroke-width="2" />
+            <ellipse cx="84" cy="48" rx="20" ry="7" fill="#f9cf63" stroke="#7a5508" stroke-width="2" />
+            <circle cx="84" cy="42" r="10" fill="#f2c14e" stroke="#7a5508" stroke-width="2.2" />
+          </g>
+        </svg>
+      `;
+    }
+
+    function updateGiftHubBadges() {
+      openedCountEl.textContent = `${openedGifts.size} / ${GIFTS_META.length} đã mở`;
+      GIFTS_META.forEach((meta) => {
+        const btn = document.getElementById(`btn-${meta.id}`);
+        if (!btn) return;
+        btn.classList.toggle("opened", openedGifts.has(meta.id));
+      });
+    }
+
+    GIFTS_META.forEach((meta, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "gift-box-btn";
+      btn.id = `btn-${meta.id}`;
+      btn.setAttribute("aria-label", `Mở hộp quà số ${idx + 1}`);
+      btn.innerHTML = `<span class="opened-pill" aria-hidden="true">✓</span>${giftBoxSvgMarkup()}`;
+      btn.addEventListener("click", () => {
+        btn.classList.add("opening");
+        openedGifts.add(meta.id);
+        setTimeout(() => {
+          btn.classList.remove("opening");
+          updateGiftHubBadges();
+          showScreen(meta.id);
+        }, 280);
+      });
+      document.getElementById(meta.row === "top" ? "giftRowTop" : "giftRowBottom").appendChild(btn);
+    });
+
+    // ================= BUILD GIFT 1: CLOTHESLINE & 8 STAMPS =================
+    function clotheslineY(x) {
+      const half = 520;
+      const u = x <= half ? (x - 260) / 260 : (x - 780) / 260;
+      return 92 - 44 * u * u;
+    }
+
+    function buildClothesline() {
+      const stage = document.getElementById("clotheslineStage");
+      let d = `M 0,${clotheslineY(0)}`;
+      for (let x = 20; x <= 1040; x += 20) {
+        d += ` L ${x},${clotheslineY(x).toFixed(1)}`;
+      }
+      stage.innerHTML = `
+        <svg class="clothesline-rope" viewBox="0 0 1040 310" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="${d}" fill="none" stroke="#083b38" stroke-width="3.5" stroke-linecap="round" />
+        </svg>
+      `;
+
+      const bulbXs = [18, 130, 260, 390, 520, 650, 780, 910, 1022];
+      bulbXs.forEach((bx, idx) => {
+        const by = clotheslineY(bx);
+        const bulb = document.createElement("div");
+        bulb.className = "fairy-bulb";
+        bulb.style.left = `${bx}px`;
+        bulb.style.top = `${by}px`;
+        bulb.style.animationDelay = `${(idx * 0.28).toFixed(2)}s`;
+        bulb.innerHTML = `
+          <svg width="24" height="30" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="9" y="0" width="6" height="6" rx="1" fill="#083b38" />
+            <circle cx="12" cy="14" r="11" fill="#ffe082" opacity="0.55" />
+            <circle cx="12" cy="14" r="6.5" fill="#fffbe8" stroke="#d9a429" stroke-width="1.5" />
+          </svg>
+        `;
+        stage.appendChild(bulb);
+      });
+
+      const tilts = [-6, 5, -4, 6, -5, 4, -6, 5];
+      const charms = ["flower", "bow", "flower", "bow", "none", "bow", "none", "flower"];
+      for (let i = 0; i < 8; i++) {
+        const cx = 65 + i * 130;
+        const cy = clotheslineY(cx);
+        const isGold = i % 2 === 1;
+        const borderFill = isGold ? "#a67710" : "#0f6661";
+        const item = document.createElement("div");
+        item.className = "hanging-photo";
+        item.style.left = `${cx - 59}px`;
+        item.style.top = `${cy - 10}px`;
+        item.style.setProperty("--tilt", `${tilts[i]}deg`);
+        item.style.animationDelay = `${(i * 0.35).toFixed(2)}s`;
+
+        let charmHtml = "";
+        if (charms[i] === "flower") {
+          charmHtml = `
+            <svg class="mini-charm" style="top:16px;right:8px;" width="22" height="22" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="14" cy="7" r="5" fill="#74d9cf" /><circle cx="21" cy="12" r="5" fill="#74d9cf" />
+              <circle cx="18" cy="20" r="5" fill="#74d9cf" /><circle cx="10" cy="20" r="5" fill="#74d9cf" />
+              <circle cx="7" cy="12" r="5" fill="#74d9cf" /><circle cx="14" cy="14" r="4" fill="#f2c14e" />
+            </svg>`;
+        } else if (charms[i] === "bow") {
+          charmHtml = `
+            <svg class="mini-charm" style="top:14px;right:4px;" width="28" height="20" viewBox="0 0 32 22" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M16,9 C9,2 2,6 6,12 L16,10 Z" fill="#f2c14e" stroke="#7a5508" stroke-width="1.5" />
+              <path d="M16,9 C23,2 30,6 26,12 L16,10 Z" fill="#f2c14e" stroke="#7a5508" stroke-width="1.5" />
+              <path d="M16,10 L10,20 M16,10 L22,20" stroke="#7a5508" stroke-width="2" stroke-linecap="round" />
+              <circle cx="16" cy="10" r="3" fill="#0f6661" />
+            </svg>`;
+        }
+
+        item.innerHTML = `
+          <svg class="hanging-pin" viewBox="0 0 18 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="4" y="0" width="10" height="34" rx="2" fill="#d9a429" stroke="#7a5508" stroke-width="1.5" />
+            <rect x="4" y="13" width="10" height="5" fill="#a67710" />
+          </svg>
+          ${charmHtml}
+          <div class="hanging-stamp">
+            <svg class="stamp-bg" viewBox="0 0 118 138" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="5" y="5" width="108" height="128" fill="${borderFill}" />
+              <g fill="#f2fbfa">
+                <circle cx="14" cy="5" r="3.5" /><circle cx="28" cy="5" r="3.5" /><circle cx="42" cy="5" r="3.5" /><circle cx="56" cy="5" r="3.5" />
+                <circle cx="70" cy="5" r="3.5" /><circle cx="84" cy="5" r="3.5" /><circle cx="98" cy="5" r="3.5" />
+                <circle cx="14" cy="133" r="3.5" /><circle cx="28" cy="133" r="3.5" /><circle cx="42" cy="133" r="3.5" /><circle cx="56" cy="133" r="3.5" />
+                <circle cx="70" cy="133" r="3.5" /><circle cx="84" cy="133" r="3.5" /><circle cx="98" cy="133" r="3.5" />
+                <circle cx="5" cy="16" r="3.5" /><circle cx="5" cy="30" r="3.5" /><circle cx="5" cy="44" r="3.5" /><circle cx="5" cy="58" r="3.5" />
+                <circle cx="5" cy="72" r="3.5" /><circle cx="5" cy="86" r="3.5" /><circle cx="5" cy="100" r="3.5" /><circle cx="5" cy="114" r="3.5" />
+                <circle cx="113" cy="16" r="3.5" /><circle cx="113" cy="30" r="3.5" /><circle cx="113" cy="44" r="3.5" /><circle cx="113" cy="58" r="3.5" />
+                <circle cx="113" cy="72" r="3.5" /><circle cx="113" cy="86" r="3.5" /><circle cx="113" cy="100" r="3.5" /><circle cx="113" cy="114" r="3.5" />
+              </g>
+              <rect x="13" y="13" width="92" height="112" fill="#fcfffe" />
+            </svg>
+            <div class="media-slot ${isGold ? "gold-slot" : ""} cover-fit memory-slot" data-slot="memory${i + 1}">
+              <img class="slot-img" src="" alt="Ảnh kỷ niệm ${i + 1}" />
+              <div class="slot-fallback">
+                <span class="slot-badge">Ảnh ${i + 1}</span>
+                <span class="slot-title">Thêm ảnh</span>
+                <span class="slot-hint">memory${i + 1}</span>
+              </div>
+            </div>
+          </div>
+        `;
+        stage.appendChild(item);
+      }
+    }
+
+    buildClothesline();
+
+    // ================= BUILD GIFT 4: INTERACTIVE BIRTHDAY CAKE =================
+    const candleXs = [88, 110, 132, 154, 176];
+    const candleLit = candleXs.map(() => true);
+    const cakeCandlesGroup = document.getElementById("cakeCandles");
+    const candleCountPill = document.getElementById("candleCountPill");
+    const wishBanner = document.getElementById("wishBanner");
+    const blowAllBtn = document.getElementById("blowAllBtn");
+    const confettiLayer = document.getElementById("confettiLayer");
+    let confettiClearTimer = null;
+
+    wishBanner.textContent = GIFT_CONFIG.cake.promptMessage;
 
     function launchConfetti() {
-      const colors = ["#e04f7d", "#ffd166", "#8338ec", "#3a86ff", "#ff8fab"];
-      pieces = Array.from({ length: 120 }, () => ({
-        x: innerWidth / 2,
-        y: innerHeight / 2,
-        vx: (Math.random() - 0.5) * 14,
-        vy: Math.random() * -14 - 4,
-        size: Math.random() * 8 + 4,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        rot: Math.random() * 360,
-        vr: (Math.random() - 0.5) * 10
-      }));
-      cancelAnimationFrame(animId);
-      tick();
+      if (confettiClearTimer) clearTimeout(confettiClearTimer);
+      confettiLayer.innerHTML = "";
+      const colors = ["#2ec4b6", "#f2c14e", "#74d9cf", "#d9a429", "#0f6661", "#ffe082"];
+      for (let i = 0; i < 36; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        piece.style.left = `${(Math.random() * 96 + 2).toFixed(1)}%`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.setProperty("--dur", `${(1.8 + Math.random() * 1.1).toFixed(2)}s`);
+        piece.style.setProperty("--delay", `${(Math.random() * 0.45).toFixed(2)}s`);
+        confettiLayer.appendChild(piece);
+      }
+      confettiClearTimer = setTimeout(() => {
+        confettiLayer.innerHTML = "";
+      }, 3600);
     }
-    function tick() {
-      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
-      pieces.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.35;
-        p.rot += p.vr;
-        cCtx.save();
-        cCtx.translate(p.x, p.y);
-        cCtx.rotate((p.rot * Math.PI) / 180);
-        cCtx.fillStyle = p.color;
-        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-        cCtx.restore();
+
+    function updateCakeUI(justBlewAllOut) {
+      const litCount = candleLit.filter(Boolean).length;
+      const allOut = litCount === 0;
+      candleCountPill.textContent = allOut ? "Đã thổi tắt hết!" : `${litCount} / ${candleLit.length} đang cháy`;
+      candleCountPill.classList.toggle("all-out", allOut);
+      blowAllBtn.textContent = allOut ? "Thắp lại nến" : "Thổi tắt nến";
+
+      wishBanner.textContent = allOut ? GIFT_CONFIG.cake.wishMessage : GIFT_CONFIG.cake.promptMessage;
+      wishBanner.classList.toggle("revealed", allOut);
+
+      cakeCandlesGroup.querySelectorAll(".candle").forEach((el, idx) => {
+        el.classList.toggle("out", !candleLit[idx]);
+        el.setAttribute("aria-pressed", String(!candleLit[idx]));
       });
-      pieces = pieces.filter((p) => p.y < innerHeight + 40);
-      if (pieces.length) animId = requestAnimationFrame(tick);
+
+      if (allOut && justBlewAllOut) {
+        launchConfetti();
+      }
     }
+
+    function toggleCandle(idx) {
+      const hadAnyLit = candleLit.some(Boolean);
+      candleLit[idx] = !candleLit[idx];
+      updateCakeUI(hadAnyLit && candleLit.every((v) => !v));
+    }
+
+    function buildCandles() {
+      const svgNS = "http://www.w3.org/2000/svg";
+      candleXs.forEach((cx, idx) => {
+        const isGold = idx % 2 === 0;
+        const bodyFill = isGold ? "#f2c14e" : "#1aa59c";
+        const stripeStroke = isGold ? "#fff4cc" : "#d2f5f1";
+        const g = document.createElementNS(svgNS, "g");
+        g.setAttribute("class", "candle");
+        g.setAttribute("role", "button");
+        g.setAttribute("tabindex", "0");
+        g.setAttribute("aria-label", `Bật hoặc tắt nến số ${idx + 1}`);
+        g.setAttribute("aria-pressed", "false");
+        g.innerHTML = `
+          <rect x="${cx - 5}" y="58" width="10" height="38" rx="2" fill="${bodyFill}" stroke="#083b38" stroke-width="2" />
+          <line x1="${cx - 4}" y1="70" x2="${cx + 4}" y2="65" stroke="${stripeStroke}" stroke-width="2" />
+          <line x1="${cx - 4}" y1="82" x2="${cx + 4}" y2="77" stroke="${stripeStroke}" stroke-width="2" />
+          <line x1="${cx}" y1="58" x2="${cx}" y2="50" stroke="#083b38" stroke-width="2.2" stroke-linecap="round" />
+          <g class="candle-flame" style="animation-delay:${(idx * 0.14).toFixed(2)}s;">
+            <circle cx="${cx}" cy="41" r="9.5" fill="#ffe082" opacity="0.52" />
+            <path d="M ${cx},27 C ${cx + 6.5},36 ${cx + 5.5},49 ${cx},50 C ${cx - 5.5},49 ${cx - 6.5},36 ${cx},27 Z" fill="#f2c14e" stroke="#a67710" stroke-width="1.2" />
+            <path d="M ${cx},35 C ${cx + 3},40 ${cx + 2.8},47 ${cx},48 C ${cx - 2.8},47 ${cx - 3},40 ${cx},35 Z" fill="#fffbe8" />
+          </g>
+          <g class="candle-smoke">
+            <path d="M ${cx},47 C ${cx - 4},39 ${cx + 4},33 ${cx - 1},23" fill="none" stroke="#74d9cf" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M ${cx + 2},43 C ${cx + 6},36 ${cx - 2},30 ${cx + 3},19" fill="none" stroke="#d2f5f1" stroke-width="2" stroke-linecap="round" />
+          </g>
+          <rect x="${cx - 11}" y="22" width="22" height="74" fill="transparent" />
+        `;
+        g.addEventListener("click", () => toggleCandle(idx));
+        g.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleCandle(idx);
+          }
+        });
+        cakeCandlesGroup.appendChild(g);
+      });
+    }
+
+    blowAllBtn.addEventListener("click", () => {
+      const anyLit = candleLit.some(Boolean);
+      if (anyLit) {
+        candleLit.fill(false);
+        updateCakeUI(true);
+      } else {
+        candleLit.fill(true);
+        updateCakeUI(false);
+      }
+    });
+
+    buildCandles();
+    updateCakeUI(false);
+
+    // ================= BUILD GIFT 4: BIRTHDAY SONGS PLAYER =================
+    const BUILTIN_MELODIES = {
+      happyBirthday: {
+        tempoBpm: 120,
+        notes: [
+          [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [349.23, 1], [329.63, 2],
+          [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [392.00, 1], [349.23, 2],
+          [261.63, 0.75], [261.63, 0.25], [523.25, 1], [440.00, 1], [349.23, 1], [329.63, 1], [293.66, 2],
+          [466.16, 0.75], [466.16, 0.25], [440.00, 1], [349.23, 1], [392.00, 1], [349.23, 2.5]
+        ]
+      }
+    };
+
+    function buildMelodyTimeline(melodyKey) {
+      const def = BUILTIN_MELODIES[melodyKey];
+      if (!def) return null;
+      const beatSec = 60 / def.tempoBpm;
+      let cursor = 0;
+      const events = def.notes.map(([freq, beats]) => {
+        const dur = beats * beatSec;
+        const ev = { freq, start: cursor, dur };
+        cursor += dur;
+        return ev;
+      });
+      return { events, totalDuration: cursor };
+    }
+
+    const songs = GIFT_CONFIG.songs;
+    const songAudio = document.getElementById("songAudio");
+    const nowPlayingRow = document.getElementById("nowPlayingRow");
+    const vinylCoverImg = document.getElementById("vinylCoverImg");
+    const nowPlayingTitle = document.getElementById("nowPlayingTitle");
+    const nowPlayingArtist = document.getElementById("nowPlayingArtist");
+    const trackBadge = document.getElementById("trackBadge");
+    const seekBar = document.getElementById("seekBar");
+    const currentTimeLabel = document.getElementById("currentTimeLabel");
+    const durationLabel = document.getElementById("durationLabel");
+    const prevTrackBtn = document.getElementById("prevTrackBtn");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const nextTrackBtn = document.getElementById("nextTrackBtn");
+    const playerStatus = document.getElementById("playerStatus");
+    const playlistEl = document.getElementById("playlistEl");
+    const playlistCountPill = document.getElementById("playlistCountPill");
+
+    let currentTrackIdx = 0;
+    let isPlaying = false;
+    let isDraggingSeek = false;
+    let currentDuration = 0;
+    let currentLoadedSrc = "";
+
+    const melodyState = {
+      ctx: null,
+      nodes: [],
+      tickTimer: null,
+      startTime: 0,
+      offsetSec: 0,
+      timeline: null
+    };
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "0:00";
+      const total = Math.floor(sec);
+      const mins = Math.floor(total / 60);
+      const secs = total % 60;
+      return `${mins}:${secs.toString().padStart(2, "0")}`;
+    }
+
+    function setPlayingUI(playing) {
+      isPlaying = playing;
+      nowPlayingRow.classList.toggle("playing", playing);
+      playPauseBtn.textContent = playing ? "❚❚" : "▶";
+      playPauseBtn.setAttribute("aria-label", playing ? "Tạm dừng" : "Phát nhạc");
+    }
+
+    function stopMelodyNodesOnly() {
+      if (melodyState.tickTimer) {
+        clearInterval(melodyState.tickTimer);
+        melodyState.tickTimer = null;
+      }
+      melodyState.nodes.forEach(({ osc, gain }) => {
+        try { osc.stop(); } catch (_) {}
+        try { osc.disconnect(); } catch (_) {}
+        try { gain.disconnect(); } catch (_) {}
+      });
+      melodyState.nodes = [];
+    }
+
+    function stopAllAudio(resetPosition) {
+      if (melodyState.ctx && isPlaying && !currentTrackHasAudioSrc()) {
+        melodyState.offsetSec = Math.max(0, melodyState.ctx.currentTime - melodyState.startTime);
+      }
+      stopMelodyNodesOnly();
+      songAudio.pause();
+      if (resetPosition) {
+        melodyState.offsetSec = 0;
+        try { songAudio.currentTime = 0; } catch (_) {}
+        seekBar.value = 0;
+        currentTimeLabel.textContent = "0:00";
+      }
+      setPlayingUI(false);
+    }
+
+    function currentTrackHasAudioSrc() {
+      const t = songs[currentTrackIdx];
+      return Boolean(t && t.src && t.src.trim());
+    }
+
+    function applyTrackCover(track) {
+      const coverSrc = ((track && track.cover) || GIFT_CONFIG.media.songCover || "").trim();
+      if (!coverSrc) {
+        nowPlayingRow.classList.remove("has-cover");
+        vinylCoverImg.removeAttribute("src");
+        return;
+      }
+      vinylCoverImg.onload = () => nowPlayingRow.classList.add("has-cover");
+      vinylCoverImg.onerror = () => nowPlayingRow.classList.remove("has-cover");
+      vinylCoverImg.src = coverSrc;
+      if (vinylCoverImg.complete && vinylCoverImg.naturalWidth > 0) {
+        nowPlayingRow.classList.add("has-cover");
+      }
+    }
+
+    function updatePlaylistActive() {
+      playlistEl.querySelectorAll(".playlist-item").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === currentTrackIdx);
+      });
+    }
+
+    function loadTrack(idx, autoPlay) {
+      stopAllAudio(true);
+      currentTrackIdx = (idx + songs.length) % songs.length;
+      const track = songs[currentTrackIdx];
+      playerStatus.textContent = "";
+
+      nowPlayingTitle.textContent = track.title;
+      nowPlayingArtist.textContent = track.artist;
+      applyTrackCover(track);
+      updatePlaylistActive();
+
+      const trimmedSrc = (track.src || "").trim();
+      if (trimmedSrc) {
+        trackBadge.textContent = "MP3 / Âm thanh";
+        melodyState.timeline = null;
+        if (currentLoadedSrc !== trimmedSrc) {
+          songAudio.src = trimmedSrc;
+          currentLoadedSrc = trimmedSrc;
+          songAudio.load();
+        }
+        currentDuration = Number.isFinite(songAudio.duration) ? songAudio.duration : 0;
+        durationLabel.textContent = formatTime(currentDuration);
+        if (autoPlay) playCurrentTrack();
+      } else if (track.builtin && BUILTIN_MELODIES[track.builtin]) {
+        trackBadge.textContent = "Nhạc có sẵn";
+        melodyState.timeline = buildMelodyTimeline(track.builtin);
+        currentDuration = melodyState.timeline.totalDuration;
+        durationLabel.textContent = formatTime(currentDuration);
+        if (autoPlay) playCurrentTrack();
+      } else {
+        trackBadge.textContent = "Chưa có file";
+        melodyState.timeline = null;
+        currentDuration = 0;
+        durationLabel.textContent = "0:00";
+        if (autoPlay) {
+          playerStatus.textContent = "Hãy thêm đường dẫn file MP3 vào GIFT_CONFIG.songs để phát bài này.";
+        }
+      }
+    }
+
+    function startBuiltinMelody(offsetSec) {
+      const timeline = melodyState.timeline;
+      if (!timeline) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) {
+        playerStatus.textContent = "Trình duyệt này không hỗ trợ phát âm thanh.";
+        return;
+      }
+      if (!melodyState.ctx) {
+        melodyState.ctx = new AudioCtx();
+      }
+      if (melodyState.ctx.state === "suspended") {
+        melodyState.ctx.resume().catch(() => {});
+      }
+
+      stopMelodyNodesOnly();
+      const safeOffset = offsetSec >= timeline.totalDuration ? 0 : Math.max(0, offsetSec);
+      melodyState.offsetSec = safeOffset;
+      melodyState.startTime = melodyState.ctx.currentTime - safeOffset;
+
+      timeline.events.forEach((ev) => {
+        if (ev.start + ev.dur <= safeOffset) return;
+        const waitSec = Math.max(0, ev.start - safeOffset);
+        const playAt = melodyState.ctx.currentTime + waitSec;
+        const clipped = ev.start < safeOffset ? safeOffset - ev.start : 0;
+        const remain = Math.max(0.08, ev.dur - clipped);
+
+        const osc = melodyState.ctx.createOscillator();
+        const gain = melodyState.ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(ev.freq, playAt);
+
+        gain.gain.setValueAtTime(0.0001, playAt);
+        gain.gain.linearRampToValueAtTime(0.18, playAt + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, playAt + remain + 0.12);
+
+        osc.connect(gain);
+        gain.connect(melodyState.ctx.destination);
+        osc.start(playAt);
+        osc.stop(playAt + remain + 0.16);
+        melodyState.nodes.push({ osc, gain });
+      });
+
+      setPlayingUI(true);
+      melodyState.tickTimer = setInterval(() => {
+        const elapsed = melodyState.ctx.currentTime - melodyState.startTime;
+        if (elapsed >= timeline.totalDuration) {
+          stopAllAudio(true);
+          return;
+        }
+        if (!isDraggingSeek) {
+          seekBar.value = ((elapsed / timeline.totalDuration) * 100).toFixed(1);
+          currentTimeLabel.textContent = formatTime(elapsed);
+        }
+      }, 100);
+    }
+
+    function playCurrentTrack() {
+      const track = songs[currentTrackIdx];
+      if (!track) return;
+      playerStatus.textContent = "";
+
+      if (currentTrackHasAudioSrc()) {
+        stopMelodyNodesOnly();
+        songAudio.play().then(() => {
+          setPlayingUI(true);
+        }).catch(() => {
+          setPlayingUI(false);
+          playerStatus.textContent = "Không phát được file — hãy kiểm tra lại đường dẫn MP3 trong GIFT_CONFIG.songs.";
+        });
+      } else if (track.builtin && melodyState.timeline) {
+        startBuiltinMelody(melodyState.offsetSec);
+      } else {
+        setPlayingUI(false);
+        playerStatus.textContent = "Hãy thêm đường dẫn file MP3 vào GIFT_CONFIG.songs để phát bài này.";
+      }
+    }
+
+    playPauseBtn.addEventListener("click", () => {
+      if (isPlaying) {
+        stopAllAudio(false);
+      } else {
+        playCurrentTrack();
+      }
+    });
+
+    prevTrackBtn.addEventListener("click", () => loadTrack(currentTrackIdx - 1, true));
+    nextTrackBtn.addEventListener("click", () => loadTrack(currentTrackIdx + 1, true));
+
+    seekBar.addEventListener("input", () => {
+      isDraggingSeek = true;
+      if (currentDuration > 0) {
+        const previewSec = (parseFloat(seekBar.value) / 100) * currentDuration;
+        currentTimeLabel.textContent = formatTime(previewSec);
+      }
+    });
+
+    seekBar.addEventListener("change", () => {
+      isDraggingSeek = false;
+      if (currentDuration <= 0) return;
+      const targetSec = (parseFloat(seekBar.value) / 100) * currentDuration;
+      if (currentTrackHasAudioSrc()) {
+        try { songAudio.currentTime = targetSec; } catch (_) {}
+      } else if (melodyState.timeline) {
+        melodyState.offsetSec = targetSec;
+        if (isPlaying) startBuiltinMelody(targetSec);
+      }
+    });
+
+    songAudio.addEventListener("loadedmetadata", () => {
+      if (currentTrackHasAudioSrc() && Number.isFinite(songAudio.duration)) {
+        currentDuration = songAudio.duration;
+        durationLabel.textContent = formatTime(currentDuration);
+      }
+    });
+
+    songAudio.addEventListener("timeupdate", () => {
+      if (!currentTrackHasAudioSrc() || isDraggingSeek || !Number.isFinite(songAudio.duration) || songAudio.duration <= 0) return;
+      currentDuration = songAudio.duration;
+      seekBar.value = ((songAudio.currentTime / songAudio.duration) * 100).toFixed(1);
+      currentTimeLabel.textContent = formatTime(songAudio.currentTime);
+    });
+
+    songAudio.addEventListener("ended", () => {
+      loadTrack(currentTrackIdx + 1, currentTrackHasAudioSrc());
+    });
+
+    songAudio.addEventListener("error", () => {
+      if (currentTrackHasAudioSrc()) {
+        setPlayingUI(false);
+        playerStatus.textContent = "Không tìm thấy file nhạc — hãy kiểm tra đường dẫn trong GIFT_CONFIG.songs.";
+      }
+    });
+
+    function buildPlaylist() {
+      playlistCountPill.textContent = `${songs.length} bài hát`;
+      playlistEl.innerHTML = "";
+      songs.forEach((song, idx) => {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "playlist-item";
+        const tagText = (song.src || "").trim() ? "MP3" : (song.builtin ? "Có sẵn" : "Trống");
+        btn.innerHTML = `
+          <span class="playlist-left">
+            <span class="track-num">${idx + 1}</span>
+            <span class="playlist-label"></span>
+          </span>
+          <span class="playlist-tag">${tagText}</span>
+        `;
+        btn.querySelector(".playlist-label").textContent = song.title;
+        btn.addEventListener("click", () => loadTrack(idx, true));
+        li.appendChild(btn);
+        playlistEl.appendChild(li);
+      });
+    }
+
+    buildPlaylist();
+    loadTrack(0, false);
+
+    bindAllMediaSlots();
+
+    // ================= NAVIGATION =================
+    const screens = {
+      welcome: document.getElementById("screen-welcome"),
+      ask: document.getElementById("screen-ask"),
+      no: document.getElementById("screen-no"),
+      excited: document.getElementById("screen-excited"),
+      happy: document.getElementById("screen-happy"),
+      boxes: document.getElementById("screen-boxes"),
+      gift1: document.getElementById("screen-gift1"),
+      gift2: document.getElementById("screen-gift2"),
+      gift3: document.getElementById("screen-gift3"),
+      gift4: document.getElementById("screen-gift4")
+    };
+
+    const GINGHAM_SCREENS = new Set(["ask", "no", "excited", "happy", "gift2", "gift4"]);
+    const WHITE_SCREENS = new Set(["gift3"]);
+    const arcAskText = document.getElementById("arcAskText");
+    const askSubtext = document.getElementById("askSubtext");
+    const birthdayCard = document.getElementById("birthdayCard");
+
+    let previousScreenKey = "ask";
+    let typeTimer = null;
+
+    function clearTyping() {
+      if (typeTimer) {
+        clearInterval(typeTimer);
+        typeTimer = null;
+      }
+    }
+
+    function typeAskHeading() {
+      clearTyping();
+      arcAskText.textContent = "";
+      askSubtext.textContent = "";
+      const arcStr = GIFT_CONFIG.askArc;
+      const subStr = GIFT_CONFIG.askSub;
+      let i = 0;
+      typeTimer = setInterval(() => {
+        if (i < arcStr.length) {
+          arcAskText.textContent = arcStr.slice(0, i + 1);
+          i++;
+        } else if (i - arcStr.length < subStr.length) {
+          askSubtext.textContent = subStr.slice(0, i - arcStr.length + 1);
+          i++;
+        } else {
+          clearTyping();
+        }
+      }, 30);
+    }
+
+    function showScreen(key) {
+      clearTyping();
+      if (key !== "gift4") {
+        stopAllAudio(false);
+      }
+
+      Object.values(screens).forEach((el) => el.classList.remove("active"));
+      screens[key].classList.add("active");
+
+      document.body.classList.toggle("gingham-mode", GINGHAM_SCREENS.has(key));
+      document.body.classList.toggle("white-mode", WHITE_SCREENS.has(key));
+      window.scrollTo(0, 0);
+
+      if (key.startsWith("gift")) {
+        openedGifts.add(key);
+        updateGiftHubBadges();
+      }
+      if (key === "ask") {
+        typeAskHeading();
+      } else if (key === "happy") {
+        birthdayCard.classList.remove("play");
+        void birthdayCard.offsetWidth;
+        birthdayCard.classList.add("play");
+      }
+    }
+
+    screens.welcome.addEventListener("click", () => showScreen("ask"));
+    document.getElementById("askYesBtn").addEventListener("click", () => showScreen("excited"));
+    document.getElementById("askNoBtn").addEventListener("click", () => {
+      previousScreenKey = "ask";
+      showScreen("no");
+    });
+    document.getElementById("excitedYesBtn").addEventListener("click", () => showScreen("happy"));
+    document.getElementById("excitedNoBtn").addEventListener("click", () => {
+      previousScreenKey = "excited";
+      showScreen("no");
+    });
+    document.getElementById("tryAgainBtn").addEventListener("click", () => showScreen(previousScreenKey));
+    document.getElementById("openGiftsBtn").addEventListener("click", () => showScreen("boxes"));
+    document.getElementById("backToIntroBtn").addEventListener("click", () => showScreen("welcome"));
+    document.getElementById("replayAllBtn").addEventListener("click", () => showScreen("welcome"));
+
+    document.querySelectorAll("[data-goto]").forEach((btn) => {
+      btn.addEventListener("click", () => showScreen(btn.getAttribute("data-goto")));
+    });
   </script>
 </body>
 </html>
