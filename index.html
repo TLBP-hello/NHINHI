@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Surprise For You</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #fff1eb 0%, #f8d8e0 50%, #e7d4f5 100%);
+      color: #2b213a;
+      overflow-x: hidden;
+    }
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 20; }
+    .stage { width: 100%; max-width: 400px; text-align: center; position: relative; z-index: 2; }
+    .hint { font-size: 0.95rem; font-weight: 600; letter-spacing: 0.04em; color: #7a4263; margin-bottom: 18px; transition: opacity 0.4s ease; }
+
+    /* 3D Gift Box */
+    .gift-wrap {
+      perspective: 900px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: height 0.6s ease, opacity 0.5s ease, transform 0.6s ease;
+    }
+    .gift {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      transform-style: preserve-3d;
+      transform: rotateX(-20deg) rotateY(-28deg);
+      animation: float 3s ease-in-out infinite;
+      transition: transform 0.7s ease;
+    }
+    @keyframes float {
+      0%, 100% { transform: rotateX(-20deg) rotateY(-28deg) translateY(0); }
+      50% { transform: rotateX(-16deg) rotateY(-22deg) translateY(-10px); }
+    }
+    .face {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      background: linear-gradient(135deg, #e04f7d, #c63464);
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .face::before, .face::after {
+      content: "";
+      position: absolute;
+      background: #ffd166;
+    }
+    .face::before { width: 22px; height: 100%; left: 50%; transform: translateX(-50%); }
+    .face::after { height: 22px; width: 100%; top: 50%; transform: translateY(-50%); }
+    .front  { transform: translateZ(70px); }
+    .back   { transform: rotateY(180deg) translateZ(70px); }
+    .right  { transform: rotateY(90deg) translateZ(70px); }
+    .left   { transform: rotateY(-90deg) translateZ(70px); }
+    .bottom { transform: rotateX(-90deg) translateZ(70px); background: #9c244c; }
+    .lid {
+      position: absolute;
+      width: 152px;
+      height: 152px;
+      top: -6px;
+      left: -6px;
+      background: linear-gradient(135deg, #f06592, #d43d6e);
+      transform: rotateX(90deg) translateZ(74px);
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(.22,1,.36,1), opacity 0.6s ease;
+    }
+    .lid::before, .lid::after { content: ""; position: absolute; background: #ffd166; }
+    .lid::before { width: 24px; height: 100%; left: 50%; transform: translateX(-50%); }
+    .lid::after { height: 24px; width: 100%; top: 50%; transform: translateY(-50%); }
+    .bow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 36px;
+      height: 36px;
+      background: #ffe08a;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) translateZ(8px);
+      box-shadow: 0 0 0 6px #ffd166;
+    }
+
+    /* Opened State */
+    .stage.open .hint { opacity: 0; pointer-events: none; margin: 0; height: 0; overflow: hidden; }
+    .stage.open .gift { animation: none; }
+    .stage.open .lid { transform: rotateX(210deg) translateZ(170px) translateY(-60px); opacity: 0; }
+    .stage.open .gift-wrap { height: 0; opacity: 0; transform: scale(0.7); pointer-events: none; overflow: hidden; }
+
+    /* Letter Card */
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 18px 45px rgba(96, 40, 82, 0.16);
+      opacity: 0;
+      transform: translateY(30px) scale(0.96);
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.7s cubic-bezier(.22,1,.36,1) 0.15s;
+    }
+    .stage.open .card { opacity: 1; transform: translateY(0) scale(1); max-height: 900px; }
+    .card h1 { font-size: 1.55rem; color: #c63464; margin-bottom: 12px; }
+    .card p { font-size: 0.98rem; line-height: 1.6; color: #433654; margin-bottom: 18px; }
+
+    /* Scratch-Off Surprise */
+    .scratch-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #8c5a74; margin-bottom: 8px; }
+    .scratch-box {
+      position: relative;
+      width: 100%;
+      height: 104px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fff5d6, #ffe3e9);
+      border: 2px dashed #e04f7d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .prize-text { font-weight: 700; font-size: 1.05rem; color: #9c244c; }
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .sig { margin-top: 18px; font-weight: 600; font-size: 0.95rem; color: #6e4560; }
+    .replay {
+      margin-top: 16px;
+      background: none;
+      border: 1px solid #d4a6ba;
+      color: #7a4263;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <div class="stage" id="stage">
+    <div class="hint" id="hint">Tap the gift to unwrap it</div>
+    <div class="gift-wrap" id="giftWrap" role="button" tabindex="0" aria-label="Open gift box">
+      <div class="gift">
+        <div class="face front"></div>
+        <div class="face back"></div>
+        <div class="face right"></div>
+        <div class="face left"></div>
+        <div class="face bottom"></div>
+        <div class="lid"><div class="bow"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h1 id="heading"></h1>
+      <p id="message"></p>
+      <div class="scratch-label">Scratch below to reveal your gift</div>
+      <div class="scratch-box">
+        <span class="prize-text" id="prize"></span>
+        <canvas id="scratchCanvas" width="600" height="200"></canvas>
+      </div>
+      <div class="sig" id="signature"></div>
+      <button class="replay" id="replayBtn">Wrap it again</button>
+    </div>
+  </div>
+
+  <script>
+    // 1. CUSTOMIZE YOUR GIFT HERE
+    const GIFT_CONFIG = {
+      title: "Happy Birthday, Alex!",
+      message: "Wishing you a year packed with late-night laughs, good coffee, and great adventures. Here is a tiny surprise to kick it off.",
+      prize: "Dinner on me — your favorite spot, anytime!",
+      signature: "— From Jordan"
+    };
+
+    document.getElementById("heading").textContent = GIFT_CONFIG.title;
+    document.getElementById("message").textContent = GIFT_CONFIG.message;
+    document.getElementById("prize").textContent = GIFT_CONFIG.prize;
+    document.getElementById("signature").textContent = GIFT_CONFIG.signature;
+
+    // 2. OPEN / RESET GIFT
+    const stage = document.getElementById("stage");
+    const giftWrap = document.getElementById("giftWrap");
+    function openGift() {
+      if (stage.classList.contains("open")) return;
+      stage.classList.add("open");
+      launchConfetti();
+    }
+    giftWrap.addEventListener("click", openGift);
+    giftWrap.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") openGift(); });
+    document.getElementById("replayBtn").addEventListener("click", () => {
+      stage.classList.remove("open");
+      paintScratchLayer();
+    });
+
+    // 3. SCRATCH-OFF CANVAS (works on touch & mouse)
+    const sCanvas = document.getElementById("scratchCanvas");
+    const sCtx = sCanvas.getContext("2d");
+    let scratching = false;
+
+    function paintScratchLayer() {
+      sCtx.globalCompositeOperation = "source-over";
+      const grad = sCtx.createLinearGradient(0, 0, sCanvas.width, sCanvas.height);
+      grad.addColorStop(0, "#c8a9be");
+      grad.addColorStop(0.5, "#e6d4e0");
+      grad.addColorStop(1, "#b896ad");
+      sCtx.fillStyle = grad;
+      sCtx.fillRect(0, 0, sCanvas.width, sCanvas.height);
+      sCtx.fillStyle = "#5a3d52";
+      sCtx.font = "bold 28px sans-serif";
+      sCtx.textAlign = "center";
+      sCtx.textBaseline = "middle";
+      sCtx.fillText("SCRATCH HERE", sCanvas.width / 2, sCanvas.height / 2);
+      sCtx.globalCompositeOperation = "destination-out";
+    }
+    function scratchAt(clientX, clientY) {
+      const rect = sCanvas.getBoundingClientRect();
+      const x = (clientX - rect.left) * (sCanvas.width / rect.width);
+      const y = (clientY - rect.top) * (sCanvas.height / rect.height);
+      sCtx.beginPath();
+      sCtx.arc(x, y, 36, 0, Math.PI * 2);
+      sCtx.fill();
+    }
+    sCanvas.addEventListener("pointerdown", (e) => { scratching = true; scratchAt(e.clientX, e.clientY); });
+    window.addEventListener("pointerup", () => { scratching = false; });
+    sCanvas.addEventListener("pointermove", (e) => { if (scratching) scratchAt(e.clientX, e.clientY); });
+    paintScratchLayer();
+
+    // 4. CONFETTI BURST
+    const cCanvas = document.getElementById("confetti");
+    const cCtx = cCanvas.getContext("2d");
+    let pieces = [], animId;
+    function resizeConfetti() { cCanvas.width = innerWidth; cCanvas.height = innerHeight; }
+    window.addEventListener("resize", resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti() {
+      const colors = ["#e04f7d", "#ffd166", "#8338ec", "#3a86ff", "#ff8fab"];
+      pieces = Array.from({ length: 120 }, () => ({
+        x: innerWidth / 2,
+        y: innerHeight / 2,
+        vx: (Math.random() - 0.5) * 14,
+        vy: Math.random() * -14 - 4,
+        size: Math.random() * 8 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        vr: (Math.random() - 0.5) * 10
+      }));
+      cancelAnimationFrame(animId);
+      tick();
+    }
+    function tick() {
+      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+      pieces.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.35;
+        p.rot += p.vr;
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        cCtx.restore();
+      });
+      pieces = pieces.filter((p) => p.y < innerHeight + 40);
+      if (pieces.length) animId = requestAnimationFrame(tick);
+    }
+  </script>
+</body>
+</html>
